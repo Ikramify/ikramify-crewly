@@ -8,7 +8,7 @@ Crewly is your AI employee team for Pakistani small businesses. Five specialized
 
 ## The Problem
 
-Small shops run on notebooks, scattered WhatsApp orders and memory. Khata, orders, marketing, customer replies and daily hisaab eat the owner's whole day — and English business software does not fit how Pakistan actually works.
+Small shops run on notebooks, scattered WhatsApp orders and memory. Ledger, orders, marketing, customer replies and daily accounts eat the owner's whole day — and English business software does not fit how Pakistan actually works.
 
 ## The 5 Agents
 
@@ -31,13 +31,17 @@ A smart task router sends any task to the right agent automatically.
 - **Customers** — CRM with balances, order counts, WhatsApp message copy
 - **Marketing** — content generator (tone + language), saved posts
 - **Reports** — daily/weekly reports, best customer, top product, pending recovery
+- **Pricing** — Free / Pro / Business plans, payment methods and billing FAQ
+- **About** — mission, story, founder Ikramullah Soomro, values and journey
+- **Contact** — Contact with IkramiFy Team: Developers (highlighted), Marketing Specialists and General, plus email/WhatsApp/GitHub/LinkedIn
+- **Developers** — developer preview, integration steps, agent skill format, task example and roadmap
 
 ## Architecture
 
 - Multi-page static web app (HTML/CSS/JavaScript), GitHub Pages ready
 - Shared core engine in `assets/app.js`: Roman Urdu intent parsing, number-word parsing (*paanch sau* = 500), agent task routing, report and content generation
 - Professional working mode: clean empty start, data persists in the browser via localStorage, no account needed
-- Design: warm off-white, deep teal-navy `#0F2E3D`, amber `#F2A900`, Space Grotesk + Inter, mobile bottom navigation
+- Design: warm paper `#FAF7F2`, deep forest `#14432F`, warm amber `#E9A13B`, Fraunces + Inter, mobile bottom navigation
 
 ## Roadmap
 

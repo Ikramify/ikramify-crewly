@@ -1,17 +1,18 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Workflows — Crewly by IkramiFy</title><meta name="description" content="Crewly by IkramiFy — Your AI team at work. 5 AI agents for Pakistani small businesses. Sales, khata, marketing, support and reports in Roman Urdu and English.">
+<title>Workflows — Crewly by IkramiFy</title><meta name="description" content="Crewly by IkramiFy — Your AI team at work. 5 AI agents for Pakistani small businesses. Sales, ledger, marketing, support and reports in English, Roman Urdu and Urdu.">
 <link rel="icon" type="image/svg+xml" href="logo.svg"><link rel="icon" type="image/png" href="logo.png"><link rel="apple-touch-icon" href="logo.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css"></head><body>
+<link rel="stylesheet" href="assets/styles.css?v=2"></head><body>
 <header><div class="nav"><a class="brand" href="index.html"><img src="logo.svg" alt="Crewly logo"><span>Crewly<small>by IkramiFy</small></span></a>
 <button class="burger" onclick="document.querySelector('nav.links').classList.toggle('open')" aria-label="Menu">☰</button>
-<nav class="links"><a href="index.html" class="">Home</a><a href="dashboard.html" class="">Dashboard</a><a href="agents.html" class="">Agents</a><a href="workflows.html" class="active">Workflows</a><a href="customers.html" class="">Customers</a><a href="marketing.html" class="">Marketing</a><a href="reports.html" class="">Reports</a></nav></div></header>
+<nav class="links"><a href="index.html" class="">Home</a><a href="dashboard.html" class="">Dashboard</a><a href="agents.html" class="">Agents</a><a href="workflows.html" class="active">Workflows</a><a href="customers.html" class="">Customers</a><a href="marketing.html" class="">Marketing</a><a href="reports.html" class="">Reports</a><a href="pricing.html" class="">Pricing</a><a href="about.html" class="">About</a><a href="contact.html" class="">Contact</a><a href="developers.html" class="">Developers</a></nav></div></header>
 <section><div class="wrap"><div class="sec-head"><p class="eyebrow">Automation</p><h2>Workflows</h2><p>Automatic kaam set karein. Run Now se workflow abhi chala kar log dekhein.</p></div><div class="grid g2" id="wfGrid"></div>
 <div class="card" style="margin-top:20px"><h3>Execution log</h3><div id="log" style="margin-top:10px"><p style="color:var(--muted)">Workflow run karein, steps yahan dikhenge.</p></div></div></div></section>
 <footer><div class="wrap"><div class="row"><div><b style="color:#fff">Crewly by IkramiFy</b><br>Your AI team at work.</div>
 <div>Built by <b style="color:#fff">Ikramullah Soomro</b><br><a href="https://github.com/Ikramify">GitHub</a> · <a href="https://www.linkedin.com/in/ikram-somro-830501390">LinkedIn</a> · <a href="https://linktr.ee/ikramportfolio">Portfolio</a></div></div>
+<nav class="footer-links" aria-label="Footer"><a href="pricing.html">Pricing</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="developers.html">Developers</a></nav>
 <p style="margin-top:18px;font-size:.88rem">© 2026 IkramiFy. Your business data stays in your browser.</p></div></footer>
 <nav class="bottomnav"><a href="index.html" class=""><span>🏠</span>Home</a><a href="dashboard.html" class=""><span>📊</span>Dashboard</a><a href="agents.html" class=""><span>🤖</span>Agents</a><a href="workflows.html" class="active"><span>⚙️</span>Workflows</a><a href="customers.html" class=""><span>👥</span>Customers</a></nav><div class="toast" id="toast"></div>
-<script src="assets/app.js"></script><script>
+<script src="assets/app.js?v=2"></script><script>
 function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 
@@ -24,7 +25,7 @@ if(k==="orderConfirm"){const o=s.orders[0];steps=o?["Latest order found: "+o.qty
 else if(k==="udhaarReminder"){const due=s.customers.filter(c=>c.balance>0);steps=due.length?due.map(c=>"Reminder ready for "+c.name+": Aap ka baaki balance "+KK.money(c.balance)+" hai. Shukriya!").concat(["Total recovery target: "+KK.money(st.pending)]):["Khata clear hai ✓","Koi pending udhaar nahi."];}
 else if(k==="dailyReport"){steps=KK.reportText(s,"Daily").split("\n").filter(Boolean);}
 else if(k==="lowStock"){const tp=KK.topProduct(s);steps=tp?["Top selling item: "+tp.item+" ("+tp.qty+" sold)","Stock check karein — zyada bikne wali item khatam na ho jaye."]:["No sales data yet","Orders aane par stock alerts kaam karenge."];}
-else{const c=s.customers[s.customers.length-1];steps=c?["Welcome message ready for "+c.name,"Assalam-o-Alaikum "+c.name+"! "+s.business+" mein khush amdeed."]:["No customers yet","Pehla customer add karein."];}
+else{const c=s.customers[s.customers.length-1];steps=c?["Welcome message ready for "+c.name,"Assalam-o-Alaikum "+c.name+"! "+s.business+" aap ko khush amdeed kehta hai."]:["No customers yet","Pehla customer add karein."];}
 KK.log(s,"Workflow",WF.find(w=>w[0]===k)[2]+" executed");KK.save(s);
 document.getElementById('log').innerHTML=steps.map((x,i)=>`<div class="feed-item"><span class="badge amber">Step ${i+1}</span><span>${esc(x)}</span></div>`).join("");toast("Workflow executed");}
 render();

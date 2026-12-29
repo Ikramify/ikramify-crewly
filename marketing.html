@@ -1,29 +1,30 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Marketing — Crewly by IkramiFy</title><meta name="description" content="Crewly by IkramiFy — Your AI team at work. 5 AI agents for Pakistani small businesses. Sales, khata, marketing, support and reports in Roman Urdu and English.">
+<title>Marketing — Crewly by IkramiFy</title><meta name="description" content="Crewly by IkramiFy — Your AI team at work. 5 AI agents for Pakistani small businesses. Sales, ledger, marketing, support and reports in English, Roman Urdu and Urdu.">
 <link rel="icon" type="image/svg+xml" href="logo.svg"><link rel="icon" type="image/png" href="logo.png"><link rel="apple-touch-icon" href="logo.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css"></head><body>
+<link rel="stylesheet" href="assets/styles.css?v=2"></head><body>
 <header><div class="nav"><a class="brand" href="index.html"><img src="logo.svg" alt="Crewly logo"><span>Crewly<small>by IkramiFy</small></span></a>
 <button class="burger" onclick="document.querySelector('nav.links').classList.toggle('open')" aria-label="Menu">☰</button>
-<nav class="links"><a href="index.html" class="">Home</a><a href="dashboard.html" class="">Dashboard</a><a href="agents.html" class="">Agents</a><a href="workflows.html" class="">Workflows</a><a href="customers.html" class="">Customers</a><a href="marketing.html" class="active">Marketing</a><a href="reports.html" class="">Reports</a></nav></div></header>
+<nav class="links"><a href="index.html" class="">Home</a><a href="dashboard.html" class="">Dashboard</a><a href="agents.html" class="">Agents</a><a href="workflows.html" class="">Workflows</a><a href="customers.html" class="">Customers</a><a href="marketing.html" class="active">Marketing</a><a href="reports.html" class="">Reports</a><a href="pricing.html" class="">Pricing</a><a href="about.html" class="">About</a><a href="contact.html" class="">Contact</a><a href="developers.html" class="">Developers</a></nav></div></header>
 <section><div class="wrap"><div class="sec-head"><p class="eyebrow">Marketing Agent</p><h2>Content Generator</h2><p>Product aur offer dein, ready-to-post WhatsApp / Facebook post mil jayega.</p></div>
 <div class="grid g2"><div class="card"><label>Product / service</label><input id="product" placeholder="e.g. Chicken Biryani">
 <label>Offer</label><input id="offer" placeholder="e.g. 20% OFF — sirf aaj">
 <label>Tone</label><select id="tone"><option value="friendly">Friendly</option><option value="premium">Premium</option><option value="funny">Funny</option></select>
-<label>Language</label><select id="lang"><option value="roman">Roman Urdu</option><option value="english">English</option><option value="urdu">Urdu</option></select>
+<label>Language</label><select id="lang"><option value="english">English</option><option value="roman">Roman Urdu</option><option value="urdu">Urdu</option></select>
 <button class="btn" style="margin-top:18px;width:100%" onclick="gen()">Generate Post</button></div>
 <div class="card"><h3>Your post</h3><div class="chat" style="max-height:none"><div class="msg agent" id="out" style="max-width:100%">Product likh kar Generate dabayein.</div></div>
 <button class="btn dark" onclick="copyPost()">Copy Post</button></div></div>
 <div class="card" style="margin-top:20px"><h3>Saved posts</h3><div id="saved" style="margin-top:12px"></div></div></div></section>
 <footer><div class="wrap"><div class="row"><div><b style="color:#fff">Crewly by IkramiFy</b><br>Your AI team at work.</div>
 <div>Built by <b style="color:#fff">Ikramullah Soomro</b><br><a href="https://github.com/Ikramify">GitHub</a> · <a href="https://www.linkedin.com/in/ikram-somro-830501390">LinkedIn</a> · <a href="https://linktr.ee/ikramportfolio">Portfolio</a></div></div>
+<nav class="footer-links" aria-label="Footer"><a href="pricing.html">Pricing</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="developers.html">Developers</a></nav>
 <p style="margin-top:18px;font-size:.88rem">© 2026 IkramiFy. Your business data stays in your browser.</p></div></footer>
 <nav class="bottomnav"><a href="index.html" class=""><span>🏠</span>Home</a><a href="dashboard.html" class=""><span>📊</span>Dashboard</a><a href="agents.html" class=""><span>🤖</span>Agents</a><a href="workflows.html" class=""><span>⚙️</span>Workflows</a><a href="customers.html" class=""><span>👥</span>Customers</a></nav><div class="toast" id="toast"></div>
-<script src="assets/app.js"></script><script>
+<script src="assets/app.js?v=2"></script><script>
 function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 
 let s=KK.load();let current="";
-function gen(){s=KK.load();const p=document.getElementById('product').value.trim();if(!p)return toast("Product likhein");current=KK.generatePost(p,document.getElementById('offer').value.trim()||"Special Offer",document.getElementById('tone').value,document.getElementById('lang').value,s.business);document.getElementById('out').textContent=current;s.posts.unshift({id:KK.uid(),text:current,date:KK.todayKey()});KK.log(s,"Marketing Agent","Post generated: "+p);KK.save(s);renderSaved();toast("Post ready");}
+function gen(){s=KK.load();const p=document.getElementById('product').value.trim();if(!p)return toast("Product likhein");current=KK.generatePost(p,document.getElementById('offer').value.trim()||(document.getElementById('lang').value==="urdu"?"خصوصی آفر":document.getElementById('lang').value==="roman"?"Khaas Offer":"Special Offer"),document.getElementById('tone').value,document.getElementById('lang').value,s.business);document.getElementById('out').textContent=current;s.posts.unshift({id:KK.uid(),text:current,date:KK.todayKey()});KK.log(s,"Marketing Agent","Post generated: "+p);KK.save(s);renderSaved();toast("Post ready");}
 function copyPost(){if(!current)return toast("Pehle post generate karein");navigator.clipboard&&navigator.clipboard.writeText(current);toast("Post copied");}
 function renderSaved(){s=KK.load();document.getElementById('saved').innerHTML=s.posts.length?s.posts.slice(0,10).map(p=>`<div class="feed-item"><span class="badge amber">${p.date}</span><span style="white-space:pre-wrap">${esc(p.text)}</span></div>`).join(""):'<div class="empty"><b>No posts yet</b>Your generated posts will be saved here.</div>';}
 renderSaved();
