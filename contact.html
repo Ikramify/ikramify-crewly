@@ -73,11 +73,10 @@ async function sendMessage(e){
   var controller=('AbortController' in window)?new AbortController():null;
   var timer=controller?setTimeout(function(){controller.abort();},8000):null;
   try{
-    var res=await fetch('https://formsubmit.co/ajax/ikramifystudio@gmail.com',{
+    var res=await fetch('https://flowform.to/ikramifystudio@gmail.com',{
       method:'POST',
       headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({name:name,email:email,team:team,subject:subject,message:message,
-        _subject:'Crewly contact — '+team,_template:'table',_captcha:'false'}),
+      body:JSON.stringify({name:name,email:email,team:team,subject:subject,message:message}),
       signal:controller?controller.signal:undefined
     });
     var data=null;try{data=await res.json();}catch(_e){}

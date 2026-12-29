@@ -58,4 +58,4 @@ GitHub: https://github.com/Ikramify · LinkedIn: https://www.linkedin.com/in/ikr
 
 ## Contact form
 
-The Contact page form submits directly (no visitor email login) via FormSubmit AJAX to ikramifystudio@gmail.com. **One-time setup:** the first submission triggers a FormSubmit activation email to the owner — open it and click **Activate** once, after which all contact messages arrive by email.
+The Contact page form submits directly (no visitor email login) via FlowForm to ikramifystudio@gmail.com, with a WhatsApp fallback if direct sending is unavailable.
