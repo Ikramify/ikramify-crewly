@@ -1,22 +1,22 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Home — Crewly by IkramiFy</title><meta name="description" content="Crewly by IkramiFy — Your AI team at work. 5 AI agents for Pakistani small businesses. Sales, khata, marketing, support and reports in Roman Urdu and English.">
-<link rel="icon" href="logo.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="logo.svg"><link rel="icon" type="image/png" href="logo.png"><link rel="apple-touch-icon" href="logo.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles.css"></head><body>
-<header><div class="nav"><a class="brand" href="index.html"><img src="logo.png" alt="Crewly logo"><span>Crewly<small>by IkramiFy</small></span></a>
+<header><div class="nav"><a class="brand" href="index.html"><img src="logo.svg" alt="Crewly logo"><span>Crewly<small>by IkramiFy</small></span></a>
 <button class="burger" onclick="document.querySelector('nav.links').classList.toggle('open')" aria-label="Menu">☰</button>
 <nav class="links"><a href="index.html" class="active">Home</a><a href="dashboard.html" class="">Dashboard</a><a href="agents.html" class="">Agents</a><a href="workflows.html" class="">Workflows</a><a href="customers.html" class="">Customers</a><a href="marketing.html" class="">Marketing</a><a href="reports.html" class="">Reports</a></nav></div></header>
-<div class="hero"><div class="wrap"><div class="hero-grid">
+<div class="hero"><canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas><div class="wrap hero-wrap"><div class="hero-grid">
 <div class="reveal"><span class="sticker">Your AI team at work</span>
 <h1>Ek dukaan. <em><span class="squiggle">Paanch AI agents.</span></em> Kaam khud hota rahe.</h1>
-<p class="lede">Crewly gives your shop a full AI team — Sales, Khata, Marketing, Support and Manager agents working together in Roman Urdu and English. No English software. No typing menus. Just give the task.</p>
+<p class="lede">Crewly gives your shop a full AI team — Sales, Ledger, Marketing, Support and Manager agents working together in English, Roman Urdu and Urdu. Just give the task, by voice or typing.</p>
 <div class="row"><a class="btn amber" href="agents.html">Meet Your Agents →</a><a class="btn ghost" href="dashboard.html">Open Dashboard</a></div>
 <div class="stats-row">
 <div><div class="kpi">5</div><div class="kpi-label">AI agents</div></div>
 <div><div class="kpi">24/7</div><div class="kpi-label">Kaam ready</div></div>
-<div><div class="kpi">2</div><div class="kpi-label">Languages: Roman Urdu + English</div></div>
+<div><div class="kpi">3</div><div class="kpi-label">Languages: English, Roman Urdu + Urdu</div></div>
 <div><div class="kpi">0</div><div class="kpi-label">Staff salary</div></div></div></div>
 <div class="panel reveal" aria-label="Agent activity">
-<div class="panel-head"><b>Agent activity</b><span class="badge">24/7</span></div>
+<div class="panel-head"><span class="panel-brand"><img src="logo.svg" alt="Crewly logo"><b>Agent activity</b></span><span class="badge">24/7</span></div>
 <div class="feed-item"><span class="agent-dot"></span><div><b>Sales Agent</b><br><span style="color:var(--muted)">Orders aur sales</span></div></div>
 <div class="feed-item"><span class="agent-dot"></span><div><b>Khata Agent</b><br><span style="color:var(--muted)">Udhaar, payment, balance</span></div></div>
 <div class="feed-item"><span class="agent-dot"></span><div><b>Marketing Agent</b><br><span style="color:var(--muted)">Posts aur offers</span></div></div>
@@ -25,20 +25,27 @@
 <div class="panel-foot"><span class="chip">Sales Agent</span><span class="chip">Khata Agent</span><span class="chip">Marketing Agent</span><span class="chip">Support Agent</span><span class="chip">Manager Agent</span></div>
 </div></div></div></div>
 <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Sales Agent</span><span>Khata Agent</span><span>Marketing Agent</span><span>Support Agent</span><span>Manager Agent</span><span>Sales Agent</span><span>Khata Agent</span><span>Marketing Agent</span><span>Support Agent</span><span>Manager Agent</span></div></div>
-<section><div class="wrap"><div class="sec-head"><p class="eyebrow"><span class="sec-num">01</span> The Team</p><h2>Your 5 AI employees</h2><p>Har agent ka apna kaam, lekin sab ek hi business data par kaam karte hain — order Sales likhe, Khata update ho, Manager report de.</p></div>
+<section class="examples-sec"><div class="wrap"><div class="sec-head"><p class="eyebrow"><span class="sec-num">01</span> Voice &amp; Language</p><h2>Talk to Crewly, your way</h2><p class="lang-tagline">Talk in any language — Crewly understands English, Roman Urdu and Urdu, by voice or typing.</p></div>
+<div class="grid g2">
+<div class="card example-card reveal"><p class="example-label">Say it in English</p><p class="example-en" data-no-i18n>“Record Ahmed's credit of Rs. 5,000”</p><p class="example-ur" data-no-i18n dir="rtl" lang="ur">”احمد کا پانچ ہزار ادھار لکھو“</p></div>
+<div class="card example-card reveal"><p class="example-label">Say it in English</p><p class="example-en" data-no-i18n>“Give me today's report”</p><p class="example-ur" data-no-i18n dir="rtl" lang="ur">”آج کی رپورٹ دو“</p></div>
+<div class="card example-card reveal"><p class="example-label">Say it in English</p><p class="example-en" data-no-i18n>“Create a post for chicken biryani”</p><p class="example-ur" data-no-i18n dir="rtl" lang="ur">”چکن بریانی کی پوسٹ بناؤ“</p></div>
+<div class="card example-card reveal"><p class="example-label">Say it in English</p><p class="example-en" data-no-i18n>“How much is Ahmed's balance?”</p><p class="example-ur" data-no-i18n dir="rtl" lang="ur">”احمد کا بقایا کتنا ہے؟“</p></div>
+</div></div></section>
+<section><div class="wrap"><div class="sec-head"><p class="eyebrow"><span class="sec-num">02</span> The Team</p><h2>Your 5 AI employees</h2><p>Har agent ka apna kaam, lekin sab ek hi business data par kaam karte hain — order Sales likhe, Khata update ho, Manager report de.</p></div>
 <div class="grid g3"><div class="card reveal"><div class="agent-ico">🛒</div><h3>Sales Agent</h3><p style="color:var(--muted)">Orders likhta hai, sale track karta hai, customer ko confirmation bhejta hai.</p><p style="margin-top:10px"><span class="badge">“2 biryani order Ahmed 700”</span></p></div><div class="card reveal"><div class="agent-ico">📒</div><h3>Khata Agent</h3><p style="color:var(--muted)">Udhaar, payment aur balance — poora khata Roman Urdu mein.</p><p style="margin-top:10px"><span class="badge">“Ahmed ka 500 udhaar likho”</span></p></div><div class="card reveal"><div class="agent-ico">📣</div><h3>Marketing Agent</h3><p style="color:var(--muted)">WhatsApp aur Facebook posts, offers aur hashtags ready karta hai.</p><p style="margin-top:10px"><span class="badge">“Biryani post banao”</span></p></div><div class="card reveal"><div class="agent-ico">💬</div><h3>Support Agent</h3><p style="color:var(--muted)">Customer ke sawalon ka jawab: price, delivery, timing, location.</p><p style="margin-top:10px"><span class="badge">“Delivery available hai?”</span></p></div><div class="card reveal"><div class="agent-ico">🧭</div><h3>Manager Agent</h3><p style="color:var(--muted)">Daily report, insights aur recovery action plan deta hai.</p><p style="margin-top:10px"><span class="badge">“Aaj ki report do”</span></p></div><div class="card dark-card reveal"><div class="agent-ico">⚡</div><h3>Agents collaborate</h3><p>Ek task do, sahi agent khud select hota hai. Workflows se order confirmation, udhaar reminder aur daily report automatic.</p><p style="margin-top:14px"><a class="btn small" href="workflows.html">See Workflows</a></p></div></div></div></section>
-<section class="alt"><div class="wrap"><div class="sec-head"><p class="eyebrow"><span class="sec-num">02</span> Problem</p><h2>Chhoti dukaan, bare kaam</h2><p>Khata notebook mein, orders WhatsApp par bikhray, marketing ke liye time nahi, aur din ke end par hisaab alag tension. Crewly ye sab ek jagah, aap ki zubaan mein karta hai.</p></div>
+<section class="alt"><div class="wrap"><div class="sec-head"><p class="eyebrow"><span class="sec-num">03</span> Problem</p><h2>Chhoti dukaan, bare kaam</h2><p>Khata notebook mein, orders WhatsApp par bikhray, marketing ke liye time nahi, aur din ke end par hisaab alag tension. Crewly ye sab ek jagah, aap ki zubaan mein karta hai.</p></div>
 <div class="grid g3">
 <div class="card"><h3>1. Task do</h3><p style="color:var(--muted)">Roman Urdu ya English mein likho: “Ahmed ka 500 udhaar likho”.</p></div>
 <div class="card"><h3>2. Agent kaam kare</h3><p style="color:var(--muted)">Sahi agent action leta hai — khata, order, post ya report real data mein save.</p></div>
 <div class="card"><h3>3. Business chale</h3><p style="color:var(--muted)">Dashboard par sale, pending udhaar aur agent activity live dikhti hai.</p></div></div></div></section>
-<section><div class="wrap"><div class="sec-head"><p class="eyebrow"><span class="sec-num">03</span> Plans</p><h2>Simple pricing</h2><p>Start free. Jab business barhe, upgrade karo.</p></div>
+<section><div class="wrap"><div class="sec-head"><p class="eyebrow"><span class="sec-num">04</span> Plans</p><h2>Simple pricing</h2><p>Start free. Jab business barhe, upgrade karo.</p></div>
 <div class="grid g3">
 <div class="card plan"><h3>Free</h3><div class="price">Rs. 0</div><ul class="tick"><li>5 AI agents</li><li>Khata + orders</li><li>Marketing posts</li><li>Daily report</li></ul><a class="btn dark" href="dashboard.html">Start Free</a></div>
 <div class="card plan pop"><span class="badge amber">Most Popular</span><h3 style="margin-top:8px">Pro</h3><div class="price">Rs. 999<span style="font-size:1rem;color:var(--muted)">/month</span></div><ul class="tick"><li>Everything in Free</li><li>WhatsApp automation</li><li>Udhaar reminders</li><li>Weekly insights</li></ul><a class="btn" href="agents.html">Try Agents</a></div>
 <div class="card plan"><h3>Business</h3><div class="price">Rs. 2,999<span style="font-size:1rem;color:var(--muted)">/month</span></div><ul class="tick"><li>Everything in Pro</li><li>Multi-shop dashboard</li><li>Team access</li><li>Priority support</li></ul><a class="btn dark" href="reports.html">See Reports</a></div>
 </div></div></section>
-<section class="alt" style="padding-top:56px"><div class="wrap"><div class="sec-head"><p class="eyebrow"><span class="sec-num">04</span> FAQ</p><h2>Sawal jawab</h2></div>
+<section class="alt" style="padding-top:56px"><div class="wrap"><div class="sec-head"><p class="eyebrow"><span class="sec-num">05</span> FAQ</p><h2>Sawal jawab</h2></div>
 <details><summary>Kya mujhe English aani chahiye?</summary><p>Nahi. Agents Roman Urdu aur English dono samajhte hain.</p></details>
 <details><summary>Mera data kahan rehta hai?</summary><p>Aap ke browser mein. Koi account nahi, data bahar nahi jata.</p></details>
 <details><summary>Shuruaat kaise karun?</summary><p>Dashboard kholo, pehla customer ya order add karo, phir agents ko task do.</p></details>

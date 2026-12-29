@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><rect width="1024" height="1024" rx="220" fill="#14432F"/><g stroke="#E9A13B" stroke-width="34" stroke-linecap="round"><line x1="512" y1="512" x2="512" y2="262"/><line x1="512" y1="512" x2="728" y2="637"/><line x1="512" y1="512" x2="296" y2="637"/><line x1="512" y1="512" x2="762" y2="387"/><line x1="512" y1="512" x2="262" y2="387"/></g><circle cx="512" cy="512" r="118" fill="#E9A13B"/><circle cx="512" cy="262" r="72" fill="#FAF7F2"/><circle cx="762" cy="387" r="72" fill="#FAF7F2"/><circle cx="728" cy="637" r="72" fill="#FAF7F2"/><circle cx="296" cy="637" r="72" fill="#FAF7F2"/><circle cx="262" cy="387" r="72" fill="#FAF7F2"/><circle cx="512" cy="512" r="46" fill="#14432F"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="Crewly by IkramiFy logo">
+<rect width="1024" height="1024" rx="228" fill="#14432F"/>
+<path d="M 666.7 264.4 A 292 292 0 0 0 332.2 281.9" fill="none" stroke="#E9A13B" stroke-width="118" stroke-linecap="round"/><path d="M 281.9 332.2 A 292 292 0 0 0 281.9 691.8" fill="none" stroke="#FAF7F2" stroke-width="118" stroke-linecap="round"/><path d="M 332.2 742.1 A 292 292 0 0 0 666.7 759.6" fill="none" stroke="#A8C3A0" stroke-width="118" stroke-linecap="round"/>
+<circle cx="666.7" cy="264.4" r="52" fill="#FAF7F2"/><circle cx="666.7" cy="759.6" r="52" fill="#E9A13B"/><circle cx="220.0" cy="512.0" r="40" fill="#E9A13B"/>
+<circle cx="512" cy="512" r="86" fill="none" stroke="#E9A13B" stroke-width="34"/>
+<circle cx="512" cy="512" r="34" fill="#FAF7F2"/>
+</svg>
