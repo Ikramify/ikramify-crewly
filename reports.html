@@ -1,8 +1,8 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Reports — IkramiFy KaamKar AgentOS</title><meta name="description" content="KaamKar AgentOS: 5 AI agents for Pakistani small businesses. Sales, khata, marketing, support and reports in Roman Urdu and English.">
+<title>Reports — IkramiFy AgentDesk</title><meta name="description" content="AgentDesk — Your AI employee team for business. 5 AI agents for Pakistani small businesses. Sales, khata, marketing, support and reports in Roman Urdu and English.">
 <link rel="icon" href="logo.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles.css"></head><body>
-<header><div class="nav"><a class="brand" href="index.html"><img src="logo.png" alt="KaamKar logo"><span>KaamKar<small>IkramiFy AgentOS</small></span></a>
+<header><div class="nav"><a class="brand" href="index.html"><img src="logo.png" alt="AgentDesk logo"><span>AgentDesk<small>IkramiFy</small></span></a>
 <button class="burger" onclick="document.querySelector('nav.links').classList.toggle('open')" aria-label="Menu">☰</button>
 <nav class="links"><a href="index.html" class="">Home</a><a href="dashboard.html" class="">Dashboard</a><a href="agents.html" class="">Agents</a><a href="workflows.html" class="">Workflows</a><a href="customers.html" class="">Customers</a><a href="marketing.html" class="">Marketing</a><a href="reports.html" class="active">Reports</a></nav></div></header>
 <section><div class="wrap"><div class="sec-head"><p class="eyebrow">Manager Agent</p><h2>Reports & Insights</h2><p>Real business data se daily aur weekly report — copy ya download karein.</p></div>
@@ -10,7 +10,7 @@
 <div class="card"><div class="row"><select id="period" style="max-width:220px"><option>Daily</option><option>Weekly</option></select>
 <button class="btn" onclick="gen()">Generate Report</button><button class="btn dark" onclick="copyR()">Copy</button><button class="btn dark" onclick="dl()">Download</button></div>
 <div class="chat" style="max-height:none;margin-top:16px"><div class="msg agent" id="out" style="max-width:100%">Generate dabayein — report aap ke real orders aur khata se banegi.</div></div></div></div></section>
-<footer><div class="wrap"><div class="row"><div><b style="color:#fff">IkramiFy KaamKar AgentOS</b><br>5 AI agents. One team. Your business, running itself.</div>
+<footer><div class="wrap"><div class="row"><div><b style="color:#fff">IkramiFy AgentDesk</b><br>Your AI employee team for business.</div>
 <div>Built by <b style="color:#fff">Ikramullah Soomro</b><br><a href="https://github.com/Ikramify">GitHub</a> · <a href="https://www.linkedin.com/in/ikram-somro-830501390">LinkedIn</a> · <a href="https://linktr.ee/ikramportfolio">Portfolio</a></div></div>
 <p style="margin-top:18px;font-size:.88rem">© 2026 IkramiFy. Your business data stays in your browser.</p></div></footer>
 <nav class="bottomnav"><a href="index.html" class=""><span>🏠</span>Home</a><a href="dashboard.html" class=""><span>📊</span>Dashboard</a><a href="agents.html" class=""><span>🤖</span>Agents</a><a href="workflows.html" class=""><span>⚙️</span>Workflows</a><a href="customers.html" class=""><span>👥</span>Customers</a></nav><div class="toast" id="toast"></div>
@@ -23,6 +23,6 @@ function insights(){s=KK.load();const st=KK.stats(s),tp=KK.topProduct(s),bc=KK.b
 document.getElementById('insights').innerHTML=[["Best customer",bc?bc.name:"—",bc?KK.money(bc.total)+" total sales":"Orders aane par dikhega"],["Top product",tp?tp.item:"—",tp?tp.qty+" sold":"Orders aane par dikhega"],["Pending recovery",KK.money(st.pending),"Udhaar jo wapas lena hai"],["Total orders",st.totalOrders,st.customers+" customers"]].map(x=>`<div class="card"><div class="kpi-label">${x[0]}</div><div class="kpi" style="font-size:1.5rem">${esc(x[1])}</div><div class="kpi-label">${esc(x[2])}</div></div>`).join("");}
 function gen(){s=KK.load();current=KK.reportText(s,document.getElementById('period').value);document.getElementById('out').textContent=current;KK.log(s,"Manager Agent",document.getElementById('period').value+" report generated");KK.save(s);toast("Report ready");}
 function copyR(){if(!current)gen();navigator.clipboard&&navigator.clipboard.writeText(current);toast("Report copied");}
-function dl(){if(!current)gen();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([current],{type:'text/plain'}));a.download='kaamkar-report.txt';a.click();}
+function dl(){if(!current)gen();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([current],{type:'text/plain'}));a.download='agentdesk-report.txt';a.click();}
 insights();
 </script></body></html>

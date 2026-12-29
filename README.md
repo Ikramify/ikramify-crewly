@@ -1,10 +1,10 @@
-# IkramiFy KaamKar AgentOS
+# IkramiFy AgentDesk
 
-**Ek dukaan. Paanch AI agents. Kaam khud hota rahe.**
+**Your AI employee team for business**
 
-KaamKar AgentOS is an AI employee team for Pakistani small businesses. Five specialized agents work together on one shared business data layer, in Roman Urdu and English.
+AgentDesk is your AI employee team for Pakistani small businesses. Five specialized agents work together on one shared business data layer, in Roman Urdu and English.
 
-**Live App:** https://ikramify.github.io/ikramify-kaamkar/
+**Live App:** https://ikramify.github.io/ikramify-agentdesk/
 
 ## The Problem
 
