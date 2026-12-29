@@ -21,7 +21,8 @@
 <div class="field"><label for="csubject">Subject</label><input id="csubject" name="subject" required placeholder="How can we help?"></div>
 <div class="field"><label for="cmessage">Message</label><textarea id="cmessage" name="message" required placeholder="Write your message"></textarea></div>
 <button class="btn" type="submit" id="sendBtn">Send Message</button><div id="formStatus" data-no-i18n role="status" aria-live="polite" style="display:none;margin-top:14px;padding:12px 14px;border-radius:10px;font-weight:600"></div>
-<p style="color:var(--muted);margin-top:12px">Your message is sent directly — no email login needed.</p></form></div>
+<p style="color:var(--muted);margin-top:12px">Your message is sent directly — no email login needed.</p>
+<div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border,#E7E0D4)"><p style="font-weight:600;margin-bottom:10px">Or send instantly via WhatsApp</p><a class="btn" style="background:#128C4B;color:#fff;display:inline-block" target="_blank" rel="noopener" href="https://wa.me/923010226151?text=Hello%20IkramiFy%20Team%2C%20I%20have%20an%20inquiry%20about%20Crewly.">Send via WhatsApp</a></div></form></div>
 <div class="grid">
 <div class="card contact-card"><h3>Email</h3><p><a href="mailto:ikramifystudio@gmail.com" data-no-i18n>ikramifystudio@gmail.com</a></p><p style="color:var(--muted)">We usually reply within 1–2 business days.</p></div>
 <div class="card contact-card"><h3>WhatsApp</h3><p><a href="https://wa.me/923010226151">Chat on WhatsApp</a></p><p style="color:var(--muted)">Message us for plan activation and quick questions.</p></div>
@@ -34,12 +35,23 @@
 <nav class="footer-links" aria-label="Footer"><a href="pricing.html">Pricing</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="developers.html">Developers</a></nav>
 <p style="margin-top:18px;font-size:.88rem">© 2026 IkramiFy. Your business data stays in your browser.</p></div></footer>
 <nav class="bottomnav"><a href="index.html" class=""><span>🏠</span>Home</a><a href="dashboard.html" class=""><span>📊</span>Dashboard</a><a href="agents.html" class=""><span>🤖</span>Agents</a><a href="workflows.html" class=""><span>⚙️</span>Workflows</a><a href="customers.html" class=""><span>👥</span>Customers</a></nav><div class="toast" id="toast" data-no-i18n></div>
-<script src="assets/app.js?v=3"></script><script>
+<script src="assets/app.js?v=4"></script><script>
 function chooseTeam(team){document.getElementById('team').value=team;}
 (function(){var q=new URLSearchParams(location.search);var team=q.get('team');if(team&&document.getElementById('team'))document.getElementById('team').value=team;var plan=q.get('plan');if(plan)document.getElementById('csubject').value='Crewly '+(plan==='pro'?'Pro':'Business')+' activation';})();
 function contactText(key){var lang=(window.KK&&KK.getLang)?KK.getLang():'en';var d=(window.KK&&KK.I18N&&KK.I18N[lang])||{};return d[key]||key;}
 function showToast(msg){var t=document.getElementById('toast');if(!t)return;t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show');},4200);}
 function setStatus(kind,html){var s=document.getElementById('formStatus');s.style.display='block';s.style.background=kind==='ok'?'#E3F2E7':'#FBE7E4';s.style.color=kind==='ok'?'#14432F':'#8C2B1F';s.style.border='1px solid '+(kind==='ok'?'#9CC7AA':'#E5A79E');s.innerHTML=html;}
+function waLink(name,email,team,subject,message){
+  var text='Hello IkramiFy Team, I have an inquiry about Crewly.\n\nName: '+name+'\nEmail: '+email+'\nTeam: '+team+'\nSubject: '+subject+'\nMessage: '+message;
+  return 'https://wa.me/923010226151?text='+encodeURIComponent(text);
+}
+function showFallback(name,email,team,subject,message){
+  var msg=contactText('Direct sending is unavailable right now. Send your inquiry instantly via WhatsApp — your details are already filled in.');
+  var wa=contactText('Send via WhatsApp');
+  var em=contactText('Email us instead');
+  setStatus('err','⚠️ '+msg+'<div style="margin-top:12px"><a class="btn" style="background:#128C4B;color:#fff;display:inline-block" target="_blank" rel="noopener" href="'+waLink(name,email,team,subject,message)+'">'+wa+'</a></div><p style="margin-top:10px"><a href="mailto:ikramifystudio@gmail.com">'+em+': ikramifystudio@gmail.com</a></p>');
+  showToast(msg);
+}
 async function sendMessage(e){
   e.preventDefault();
   var form=document.getElementById('contact-form');
@@ -58,27 +70,24 @@ async function sendMessage(e){
   }
   btn.disabled=true;btn.setAttribute('data-no-i18n','');btn.setAttribute('aria-busy','true');
   btn.textContent=contactText('Sending…');
+  var controller=('AbortController' in window)?new AbortController():null;
+  var timer=controller?setTimeout(function(){controller.abort();},8000):null;
   try{
     var res=await fetch('https://formsubmit.co/ajax/ikramifystudio@gmail.com',{
       method:'POST',
       headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify({name:name,email:email,team:team,subject:subject,message:message,
-        _subject:'Crewly contact — '+team,_template:'table',_captcha:'false'})
+        _subject:'Crewly contact — '+team,_template:'table',_captcha:'false'}),
+      signal:controller?controller.signal:undefined
     });
     var data=null;try{data=await res.json();}catch(_e){}
-    if(data&&String(data.success)==='false'&&/activ/i.test(data.message||'')){
-      var lang=(window.KK&&KK.getLang)?KK.getLang():'en';
-      var actMsg=lang==='ur'?'فارم کی ایک بار کی تصدیق باقی ہے۔ مالک کو ikramifystudio@gmail.com پر ایکٹیویشن ای میل بھیجی گئی ہے — براہِ کرم کچھ دیر بعد دوبارہ کوشش کریں، آپ کا پیغام محفوظ ہے۔':lang==='roman'?'Form ki one-time activation baqi hai. Owner ko ikramifystudio@gmail.com par activation email bheji gayi hai — please thodi der baad dobara try karein, aap ka message mehfooz hai.':'One-time form activation is pending. An activation email was sent to the owner at ikramifystudio@gmail.com — please try again shortly; your message is held safely.';
-      setStatus('err','⚠️ '+actMsg);showToast(actMsg);return false;
-    }
-    if(!res.ok||(data&&String(data.success)==='false'))throw new Error('send failed');
+    if(!res.ok||!data||!(data.success===true||String(data.success)==='true'))throw new Error('send failed');
     var ok=contactText('Message sent successfully. We will reply within 1–2 business days.');
     setStatus('ok','✅ '+ok);showToast(ok);form.reset();
   }catch(err){
-    var em=contactText('Something went wrong. Please try again or email us at');
-    setStatus('err','⚠️ '+em+' <a href="mailto:ikramifystudio@gmail.com">ikramifystudio@gmail.com</a>');
-    showToast(em);
+    showFallback(name,email,team,subject,message);
   }finally{
+    if(timer)clearTimeout(timer);
     btn.disabled=false;btn.removeAttribute('aria-busy');btn.removeAttribute('data-no-i18n');
     btn.textContent=contactText('Send Message');
   }
