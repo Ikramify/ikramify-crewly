@@ -54,8 +54,20 @@ A smart task router sends any task to the right agent automatically.
 ## Built by
 
 **Ikramullah Soomro** — DevOps Engineer, IkramiFy
-GitHub: https://github.com/Ikramify · LinkedIn: https://www.linkedin.com/in/ikram-somro-830501390 · Portfolio: https://linktr.ee/ikramportfolio · Email: ikramifystudio@gmail.com
+GitHub: https://github.com/Ikramify · LinkedIn: https://www.linkedin.com/in/ikramullah-soomro/ · Portfolio: https://linktr.ee/ikramportfolio · Email: ikramifystudio@gmail.com
 
 ## Contact form
 
 The Contact page form submits directly (no visitor email login) via FlowForm to ikramifystudio@gmail.com, with a WhatsApp fallback if direct sending is unavailable.
+
+## Contact
+
+**Ikramullah Soomro** — DevOps Engineer @ IkramiFy
+
+- **Email:** [ikramifystudio@gmail.com](mailto:ikramifystudio@gmail.com)
+- **WhatsApp:** [+92 301 0226151](https://wa.me/923010226151)
+- **LinkedIn:** https://www.linkedin.com/in/ikramullah-soomro/
+- **GitHub:** https://github.com/Ikramify
+- **Portfolio:** https://linktr.ee/ikramportfolio
+
+For a project, collaboration or client order, contact Ikramullah Soomro directly by email or WhatsApp.
