@@ -66,6 +66,11 @@ async function sendMessage(e){
         _subject:'Crewly contact — '+team,_template:'table',_captcha:'false'})
     });
     var data=null;try{data=await res.json();}catch(_e){}
+    if(data&&String(data.success)==='false'&&/activ/i.test(data.message||'')){
+      var lang=(window.KK&&KK.getLang)?KK.getLang():'en';
+      var actMsg=lang==='ur'?'فارم کی ایک بار کی تصدیق باقی ہے۔ مالک کو ikramifystudio@gmail.com پر ایکٹیویشن ای میل بھیجی گئی ہے — براہِ کرم کچھ دیر بعد دوبارہ کوشش کریں، آپ کا پیغام محفوظ ہے۔':lang==='roman'?'Form ki one-time activation baqi hai. Owner ko ikramifystudio@gmail.com par activation email bheji gayi hai — please thodi der baad dobara try karein, aap ka message mehfooz hai.':'One-time form activation is pending. An activation email was sent to the owner at ikramifystudio@gmail.com — please try again shortly; your message is held safely.';
+      setStatus('err','⚠️ '+actMsg);showToast(actMsg);return false;
+    }
     if(!res.ok||(data&&String(data.success)==='false'))throw new Error('send failed');
     var ok=contactText('Message sent successfully. We will reply within 1–2 business days.');
     setStatus('ok','✅ '+ok);showToast(ok);form.reset();
