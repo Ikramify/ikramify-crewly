@@ -194,3 +194,54 @@ KK.routeTask=function(s,text){var low=String(text||"").toLowerCase();
   return{agent:"sales",result:KK.agentTask(s,"sales",text)};};
 if(typeof document!=="undefined"){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",inject);else inject();}
 })();
+
+/* Crewly UI polish — header shadow, scroll reveal, chart draw-in, language fade */
+(function(){
+  if(typeof document==="undefined")return;
+  document.documentElement.classList.add("js");
+  function init(){
+    var header=document.querySelector("header");
+    if(header){
+      var onScroll=function(){header.classList.toggle("scrolled",window.scrollY>8);};
+      window.addEventListener("scroll",onScroll,{passive:true}); onScroll();
+    }
+    document.querySelectorAll(".card,.sec-head,details,.panel").forEach(function(el){
+      if(!el.classList.contains("reveal"))el.classList.add("reveal");
+    });
+    var els=document.querySelectorAll(".reveal");
+    if("IntersectionObserver" in window){
+      var io=new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}
+        });
+      },{threshold:.12,rootMargin:"0px 0px -40px 0px"});
+      els.forEach(function(el){io.observe(el);});
+      setTimeout(function(){els.forEach(function(el){el.classList.add("in");});},1600);
+    }else{
+      els.forEach(function(el){el.classList.add("in");});
+    }
+    /* Chart bars: tag + stagger draw-in */
+    var chart=document.getElementById("chart");
+    if(chart){
+      var bars=chart.querySelectorAll("div[style*='border-radius']");
+      bars.forEach(function(bar,i){
+        bar.classList.add("chart-bar");
+        bar.style.animationDelay=(i*0.08)+"s";
+      });
+    }
+    /* Language switch smooth fade */
+    var sel=document.getElementById("langSwitch");
+    if(sel){
+      sel.addEventListener("change",function(){
+        document.body.classList.add("lang-fading");
+        setTimeout(function(){document.body.classList.remove("lang-fading");},260);
+      });
+    }
+    /* Workflow / feed lines typing-in stagger */
+    document.querySelectorAll(".feed-item").forEach(function(el,i){
+      el.style.animationDelay=Math.min(i*0.07,0.7)+"s";
+    });
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);
+  else init();
+})();
