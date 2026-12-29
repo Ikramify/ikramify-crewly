@@ -1,10 +1,10 @@
-# IkramiFy AgentDesk
+# Crewly by IkramiFy
 
-**Your AI employee team for business**
+**Your AI team at work**
 
-AgentDesk is your AI employee team for Pakistani small businesses. Five specialized agents work together on one shared business data layer, in Roman Urdu and English.
+Crewly is your AI employee team for Pakistani small businesses. Five specialized agents work together on one shared business data layer, in Roman Urdu and English.
 
-**Live App:** https://ikramify.github.io/ikramify-agentdesk/
+**Live App:** https://ikramify.github.io/ikramify-crewly/
 
 ## The Problem
 
