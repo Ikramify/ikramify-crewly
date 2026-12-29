@@ -55,3 +55,7 @@ A smart task router sends any task to the right agent automatically.
 
 **Ikramullah Soomro** — DevOps Engineer, IkramiFy
 GitHub: https://github.com/Ikramify · LinkedIn: https://www.linkedin.com/in/ikram-somro-830501390 · Portfolio: https://linktr.ee/ikramportfolio · Email: ikramifystudio@gmail.com
+
+## Contact form
+
+The Contact page form submits directly (no visitor email login) via FormSubmit AJAX to ikramifystudio@gmail.com. **One-time setup:** the first submission triggers a FormSubmit activation email to the owner — open it and click **Activate** once, after which all contact messages arrive by email.
