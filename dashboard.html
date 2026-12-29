@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard — IkramiFy KaamKar AgentOS</title><meta name="description" content="KaamKar AgentOS: 5 AI agents for Pakistani small businesses. Sales, khata, marketing, support and reports in Roman Urdu and English.">
+<link rel="icon" href="logo.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css"></head><body>
+<header><div class="nav"><a class="brand" href="index.html"><img src="logo.png" alt="KaamKar logo"><span>KaamKar<small>IkramiFy AgentOS</small></span></a>
+<button class="burger" onclick="document.querySelector('nav.links').classList.toggle('open')" aria-label="Menu">☰</button>
+<nav class="links"><a href="index.html" class="">Home</a><a href="dashboard.html" class="active">Dashboard</a><a href="agents.html" class="">Agents</a><a href="workflows.html" class="">Workflows</a><a href="customers.html" class="">Customers</a><a href="marketing.html" class="">Marketing</a><a href="reports.html" class="">Reports</a></nav></div></header>
+<section><div class="wrap"><div class="sec-head"><p class="eyebrow">Command Center</p><h2 id="bizTitle">Business Dashboard</h2><p>Aaj ka business ek nazar mein — sales, orders, pending udhaar aur agent activity.</p></div>
+<div class="card" style="margin-bottom:20px"><div class="row"><div><label>Business name</label><input id="biz" placeholder="e.g. Ahmed Foods"></div><button class="btn dark" onclick="saveBiz()">Save</button></div></div>
+<div class="grid g4" id="kpis"></div>
+<div class="grid g2" style="margin-top:20px">
+<div class="card"><h3>Last 7 days sales</h3><div id="chart" style="margin-top:16px"></div></div>
+<div class="card"><h3>Quick actions</h3><div class="grid" style="gap:10px;margin-top:14px">
+<a class="btn dark" href="agents.html">🤖 Give an agent a task</a><a class="btn dark" href="customers.html">👥 Add customer</a>
+<a class="btn dark" href="marketing.html">📣 Create marketing post</a><a class="btn dark" href="reports.html">📈 Generate report</a></div></div></div>
+<div class="card" style="margin-top:20px"><h3>Agent activity</h3><div id="feed" style="margin-top:10px"></div></div>
+</div></section>
+<footer><div class="wrap"><div class="row"><div><b style="color:#fff">IkramiFy KaamKar AgentOS</b><br>5 AI agents. One team. Your business, running itself.</div>
+<div>Built by <b style="color:#fff">Ikramullah Soomro</b><br><a href="https://github.com/Ikramify">GitHub</a> · <a href="https://www.linkedin.com/in/ikram-somro-830501390">LinkedIn</a> · <a href="https://linktr.ee/ikramportfolio">Portfolio</a></div></div>
+<p style="margin-top:18px;font-size:.88rem">© 2026 IkramiFy. Your business data stays in your browser.</p></div></footer>
+<nav class="bottomnav"><a href="index.html" class=""><span>🏠</span>Home</a><a href="dashboard.html" class="active"><span>📊</span>Dashboard</a><a href="agents.html" class=""><span>🤖</span>Agents</a><a href="workflows.html" class=""><span>⚙️</span>Workflows</a><a href="customers.html" class=""><span>👥</span>Customers</a></nav><div class="toast" id="toast"></div>
+<script src="assets/app.js"></script><script>
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+let s=KK.load(); document.getElementById('biz').value=s.business==="My Business"?"":s.business;
+function saveBiz(){s.business=document.getElementById('biz').value.trim()||"My Business";KK.save(s);render();toast("Business name saved");}
+function count(el,to,moneyF){let start=0;const step=Math.max(1,Math.ceil(to/40));const iv=setInterval(()=>{start+=step;if(start>=to){start=to;clearInterval(iv);}el.textContent=moneyF?KK.money(start):start;},24);}
+function render(){s=KK.load();const st=KK.stats(s);document.getElementById('bizTitle').textContent=s.business+" — Dashboard";
+document.getElementById('kpis').innerHTML=[["Sales today",st.salesToday,1],["Orders today",st.ordersToday,0],["Pending udhaar",st.pending,1],["Customers",st.customers,0]].map((k,i)=>`<div class="card"><div class="kpi" id="kpi${i}">0</div><div class="kpi-label">${k[0]}</div></div>`).join("");
+[st.salesToday,st.ordersToday,st.pending,st.customers].forEach((v,i)=>count(document.getElementById('kpi'+i),v,i%2===0));
+const max=Math.max(1,...st.week.map(d=>d.total));
+document.getElementById('chart').innerHTML='<div style="display:flex;gap:10px;align-items:flex-end;height:170px">'+st.week.map(d=>`<div style="flex:1;text-align:center"><div style="font-size:.75rem;color:var(--muted)">${d.total?KK.money(d.total):""}</div><div style="background:var(--navy);border-top:5px solid var(--amber);border-radius:8px 8px 0 0;height:${Math.max(6,d.total/max*120)}px;margin:6px 0"></div><div style="font-size:.8rem;font-weight:600">${d.day}</div></div>`).join("")+'</div>';
+document.getElementById('feed').innerHTML=s.activity.length?s.activity.slice(0,12).map(a=>`<div class="feed-item"><span class="badge amber">${esc(a.agent)}</span><span>${esc(a.text)}</span><span style="margin-left:auto;color:var(--muted);white-space:nowrap">${new Date(a.at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</span></div>`).join(""):'<div class="empty"><b>No agent activity yet</b>Give your first task to an agent — add a customer or an order to begin.</div>';}
+render();
+</script></body></html>

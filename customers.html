@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Customers — IkramiFy KaamKar AgentOS</title><meta name="description" content="KaamKar AgentOS: 5 AI agents for Pakistani small businesses. Sales, khata, marketing, support and reports in Roman Urdu and English.">
+<link rel="icon" href="logo.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css"></head><body>
+<header><div class="nav"><a class="brand" href="index.html"><img src="logo.png" alt="KaamKar logo"><span>KaamKar<small>IkramiFy AgentOS</small></span></a>
+<button class="burger" onclick="document.querySelector('nav.links').classList.toggle('open')" aria-label="Menu">☰</button>
+<nav class="links"><a href="index.html" class="">Home</a><a href="dashboard.html" class="">Dashboard</a><a href="agents.html" class="">Agents</a><a href="workflows.html" class="">Workflows</a><a href="customers.html" class="active">Customers</a><a href="marketing.html" class="">Marketing</a><a href="reports.html" class="">Reports</a></nav></div></header>
+<section><div class="wrap"><div class="sec-head"><p class="eyebrow">CRM</p><h2>Customers</h2><p>Customers, balances aur orders — sab ek jagah.</p></div>
+<div class="card" style="margin-bottom:20px"><h3>Add customer</h3><div class="row" style="margin-top:12px"><input id="cname" placeholder="Customer name"><input id="cphone" placeholder="WhatsApp number (optional)"><input id="cbal" type="number" placeholder="Opening udhaar (optional)"><button class="btn" onclick="addCustomer()">Add</button></div></div>
+<div class="card"><div class="row"><h3 style="flex:1">All customers</h3><input id="search" placeholder="Search customer..." oninput="render()" style="max-width:280px"></div>
+<div style="overflow:auto;margin-top:12px"><table><thead><tr><th>Name</th><th>Phone</th><th>Balance</th><th>Orders</th><th>Action</th></tr></thead><tbody id="tbody"></tbody></table></div>
+<div id="empty"></div></div></div></section>
+<footer><div class="wrap"><div class="row"><div><b style="color:#fff">IkramiFy KaamKar AgentOS</b><br>5 AI agents. One team. Your business, running itself.</div>
+<div>Built by <b style="color:#fff">Ikramullah Soomro</b><br><a href="https://github.com/Ikramify">GitHub</a> · <a href="https://www.linkedin.com/in/ikram-somro-830501390">LinkedIn</a> · <a href="https://linktr.ee/ikramportfolio">Portfolio</a></div></div>
+<p style="margin-top:18px;font-size:.88rem">© 2026 IkramiFy. Your business data stays in your browser.</p></div></footer>
+<nav class="bottomnav"><a href="index.html" class=""><span>🏠</span>Home</a><a href="dashboard.html" class=""><span>📊</span>Dashboard</a><a href="agents.html" class=""><span>🤖</span>Agents</a><a href="workflows.html" class=""><span>⚙️</span>Workflows</a><a href="customers.html" class="active"><span>👥</span>Customers</a></nav><div class="toast" id="toast"></div>
+<script src="assets/app.js"></script><script>
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+let s=KK.load();
+function addCustomer(){const name=document.getElementById('cname').value.trim();if(!name)return toast("Customer name likhein");s=KK.load();if(KK.findCustomer(s,name))return toast("Ye customer pehle se hai");s.customers.push({id:KK.uid(),name:name,phone:document.getElementById('cphone').value.trim(),balance:parseFloat(document.getElementById('cbal').value)||0,created:KK.todayKey()});KK.log(s,"Khata Agent","Customer added: "+name);KK.save(s);document.getElementById('cname').value="";document.getElementById('cphone').value="";document.getElementById('cbal').value="";render();toast("Customer added");}
+function waMsg(name,bal){const msg=bal>0?`Assalam-o-Alaikum ${name}, aap ka baaki balance ${KK.money(bal)} hai. Meherbani karke ada kar dein. Shukriya! — ${s.business}`:`Assalam-o-Alaikum ${name}! ${s.business} se rabta karne ka shukriya.`;navigator.clipboard&&navigator.clipboard.writeText(msg);toast("WhatsApp message copied");}
+function render(){s=KK.load();const q=(document.getElementById('search').value||"").toLowerCase();const list=s.customers.filter(c=>c.name.toLowerCase().includes(q));
+document.getElementById('tbody').innerHTML=list.map(c=>`<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.phone||"—")}</td><td>${c.balance>0?'<span class="badge amber">'+KK.money(c.balance)+'</span>':'<span class="badge">Clear</span>'}</td><td>${s.orders.filter(o=>o.customer===c.name).length}</td><td><button class="btn small dark" onclick="waMsg('${esc(c.name)}',${c.balance})">WhatsApp copy</button></td></tr>`).join("");
+document.getElementById('empty').innerHTML=s.customers.length?"":'<div class="empty"><b>No customers yet</b>Add your first customer above, or tell Khata Agent: Ahmed ka 500 udhaar likho.</div>';}
+render();
+</script></body></html>

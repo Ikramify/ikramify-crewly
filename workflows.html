@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workflows — IkramiFy KaamKar AgentOS</title><meta name="description" content="KaamKar AgentOS: 5 AI agents for Pakistani small businesses. Sales, khata, marketing, support and reports in Roman Urdu and English.">
+<link rel="icon" href="logo.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css"></head><body>
+<header><div class="nav"><a class="brand" href="index.html"><img src="logo.png" alt="KaamKar logo"><span>KaamKar<small>IkramiFy AgentOS</small></span></a>
+<button class="burger" onclick="document.querySelector('nav.links').classList.toggle('open')" aria-label="Menu">☰</button>
+<nav class="links"><a href="index.html" class="">Home</a><a href="dashboard.html" class="">Dashboard</a><a href="agents.html" class="">Agents</a><a href="workflows.html" class="active">Workflows</a><a href="customers.html" class="">Customers</a><a href="marketing.html" class="">Marketing</a><a href="reports.html" class="">Reports</a></nav></div></header>
+<section><div class="wrap"><div class="sec-head"><p class="eyebrow">Automation</p><h2>Workflows</h2><p>Automatic kaam set karein. Run Now se workflow abhi chala kar log dekhein.</p></div><div class="grid g2" id="wfGrid"></div>
+<div class="card" style="margin-top:20px"><h3>Execution log</h3><div id="log" style="margin-top:10px"><p style="color:var(--muted)">Workflow run karein, steps yahan dikhenge.</p></div></div></div></section>
+<footer><div class="wrap"><div class="row"><div><b style="color:#fff">IkramiFy KaamKar AgentOS</b><br>5 AI agents. One team. Your business, running itself.</div>
+<div>Built by <b style="color:#fff">Ikramullah Soomro</b><br><a href="https://github.com/Ikramify">GitHub</a> · <a href="https://www.linkedin.com/in/ikram-somro-830501390">LinkedIn</a> · <a href="https://linktr.ee/ikramportfolio">Portfolio</a></div></div>
+<p style="margin-top:18px;font-size:.88rem">© 2026 IkramiFy. Your business data stays in your browser.</p></div></footer>
+<nav class="bottomnav"><a href="index.html" class=""><span>🏠</span>Home</a><a href="dashboard.html" class=""><span>📊</span>Dashboard</a><a href="agents.html" class=""><span>🤖</span>Agents</a><a href="workflows.html" class="active"><span>⚙️</span>Workflows</a><a href="customers.html" class=""><span>👥</span>Customers</a></nav><div class="toast" id="toast"></div>
+<script src="assets/app.js"></script><script>
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+const WF=[["orderConfirm","✅","Auto Order Confirmation","Har new order par customer ko WhatsApp confirmation ready."],["udhaarReminder","📒","Udhaar Reminder","Pending balance walon ke liye polite reminder message."],["dailyReport","🧭","Daily Report — 9 PM","Roz raat Manager Agent ki report ready."],["lowStock","📦","Low-Stock Alert","Stock kam ho to pehle se alert."],["welcome","👋","New Customer Welcome","Naye customer ko welcome message."]];
+let s=KK.load();
+function render(){s=KK.load();document.getElementById('wfGrid').innerHTML=WF.map(w=>{const on=!!s.workflows[w[0]];return `<div class="card"><div class="row" style="align-items:flex-start"><div class="agent-ico">${w[1]}</div><div><h3>${w[2]}</h3><p style="color:var(--muted)">${w[3]}</p><span class="badge ${on?'':'off'}">${on?'● On':'● Off'}</span></div><label class="toggle" style="flex:0 0 auto"><input type="checkbox" ${on?'checked':''} onchange="toggleWf('${w[0]}',this.checked)"><span></span></label></div><button class="btn small dark" style="margin-top:14px" onclick="runWf('${w[0]}')">▶ Run Now</button></div>`}).join("");}
+function toggleWf(k,v){s=KK.load();s.workflows[k]=v;KK.save(s);render();toast("Workflow "+(v?"on":"off"));}
+function runWf(k){s=KK.load();const st=KK.stats(s);let steps=[];
+if(k==="orderConfirm"){const o=s.orders[0];steps=o?["Latest order found: "+o.qty+" x "+o.item+" — "+o.customer,"Confirmation message ready: Assalam-o-Alaikum "+o.customer+", aap ka order confirm hai. Total "+KK.money(o.total)+".","Ready to send on WhatsApp ✓"]:["No orders yet","Pehla order Sales Agent se likhein, phir confirmation automatic hoga."];}
+else if(k==="udhaarReminder"){const due=s.customers.filter(c=>c.balance>0);steps=due.length?due.map(c=>"Reminder ready for "+c.name+": Aap ka baaki balance "+KK.money(c.balance)+" hai. Shukriya!").concat(["Total recovery target: "+KK.money(st.pending)]):["Khata clear hai ✓","Koi pending udhaar nahi."];}
+else if(k==="dailyReport"){steps=KK.reportText(s,"Daily").split("\n").filter(Boolean);}
+else if(k==="lowStock"){const tp=KK.topProduct(s);steps=tp?["Top selling item: "+tp.item+" ("+tp.qty+" sold)","Stock check karein — zyada bikne wali item khatam na ho jaye."]:["No sales data yet","Orders aane par stock alerts kaam karenge."];}
+else{const c=s.customers[s.customers.length-1];steps=c?["Welcome message ready for "+c.name,"Assalam-o-Alaikum "+c.name+"! "+s.business+" mein khush amdeed."]:["No customers yet","Pehla customer add karein."];}
+KK.log(s,"Workflow",WF.find(w=>w[0]===k)[2]+" executed");KK.save(s);
+document.getElementById('log').innerHTML=steps.map((x,i)=>`<div class="feed-item"><span class="badge amber">Step ${i+1}</span><span>${esc(x)}</span></div>`).join("");toast("Workflow executed");}
+render();
+</script></body></html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agents — IkramiFy KaamKar AgentOS</title><meta name="description" content="KaamKar AgentOS: 5 AI agents for Pakistani small businesses. Sales, khata, marketing, support and reports in Roman Urdu and English.">
+<link rel="icon" href="logo.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css"></head><body>
+<header><div class="nav"><a class="brand" href="index.html"><img src="logo.png" alt="KaamKar logo"><span>KaamKar<small>IkramiFy AgentOS</small></span></a>
+<button class="burger" onclick="document.querySelector('nav.links').classList.toggle('open')" aria-label="Menu">☰</button>
+<nav class="links"><a href="index.html" class="">Home</a><a href="dashboard.html" class="">Dashboard</a><a href="agents.html" class="active">Agents</a><a href="workflows.html" class="">Workflows</a><a href="customers.html" class="">Customers</a><a href="marketing.html" class="">Marketing</a><a href="reports.html" class="">Reports</a></nav></div></header>
+<section><div class="wrap"><div class="sec-head"><p class="eyebrow">AI Team</p><h2>Your 5 agents</h2><p>Agent ko task dein Roman Urdu ya English mein. Har agent real action leta hai aur data save karta hai.</p></div>
+<div class="card" style="margin-bottom:22px;background:var(--navy);color:#fff"><h3>⚡ Smart task — sahi agent khud select hoga</h3>
+<div class="row" style="margin-top:14px"><input id="smart" placeholder="e.g. Ahmed ka 500 udhaar likho / biryani post banao / report do"><button class="btn" onclick="smartTask()">Run Task</button></div>
+<div id="smartOut" style="margin-top:12px;white-space:pre-wrap;color:#F5C65C"></div></div>
+<div class="grid g2" id="agentGrid"></div></div></section>
+<footer><div class="wrap"><div class="row"><div><b style="color:#fff">IkramiFy KaamKar AgentOS</b><br>5 AI agents. One team. Your business, running itself.</div>
+<div>Built by <b style="color:#fff">Ikramullah Soomro</b><br><a href="https://github.com/Ikramify">GitHub</a> · <a href="https://www.linkedin.com/in/ikram-somro-830501390">LinkedIn</a> · <a href="https://linktr.ee/ikramportfolio">Portfolio</a></div></div>
+<p style="margin-top:18px;font-size:.88rem">© 2026 IkramiFy. Your business data stays in your browser.</p></div></footer>
+<nav class="bottomnav"><a href="index.html" class=""><span>🏠</span>Home</a><a href="dashboard.html" class=""><span>📊</span>Dashboard</a><a href="agents.html" class="active"><span>🤖</span>Agents</a><a href="workflows.html" class=""><span>⚙️</span>Workflows</a><a href="customers.html" class=""><span>👥</span>Customers</a></nav><div class="toast" id="toast"></div>
+<script src="assets/app.js"></script><script>
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+const AGENTS=[["sales","🛒","Sales Agent","Orders aur sales","2 biryani order Ahmed 700"],["khata","📒","Khata Agent","Udhaar, payment, balance","Ahmed ka 500 udhaar likho"],["marketing","📣","Marketing Agent","Posts aur offers","Chicken biryani post banao"],["support","💬","Support Agent","Customer sawalon ke jawab","Delivery available hai?"],["manager","🧭","Manager Agent","Report aur insights","Aaj ki report do"]];
+let s=KK.load(); const chats={};
+function render(){s=KK.load();document.getElementById('agentGrid').innerHTML=AGENTS.map(a=>{const on=s.agents[a[0]]!==false;return `<div class="card"><div class="row" style="align-items:flex-start"><div class="agent-ico">${a[1]}</div><div><h3>${a[2]}</h3><p style="color:var(--muted)">${a[3]}</p><span class="badge ${on?'':'off'}">${on?'● Active':'● Paused'}</span></div><label class="toggle" style="flex:0 0 auto"><input type="checkbox" ${on?'checked':''} onchange="toggleAgent('${a[0]}',this.checked)"><span></span></label></div>
+<div class="chat" id="chat-${a[0]}">${(chats[a[0]]||[]).map(m=>`<div class="msg ${m.r}">${esc(m.t)}</div>`).join("")||'<p style="color:var(--muted)">Task likhein ya example try karein.</p>'}</div>
+<div class="row"><input id="in-${a[0]}" placeholder="${a[4]}" onkeydown="if(event.key==='Enter')runAgent('${a[0]}')"><button class="btn small" onclick="runAgent('${a[0]}')">Send</button></div>
+<button class="btn small dark" style="margin-top:10px" onclick="document.getElementById('in-${a[0]}').value='${a[4]}';runAgent('${a[0]}')">Try example</button></div>`}).join("");}
+function toggleAgent(k,v){s=KK.load();s.agents[k]=v;KK.save(s);render();toast(k+" agent "+(v?"active":"paused"));}
+function runAgent(k){const inp=document.getElementById('in-'+k);const text=inp.value.trim();if(!text)return;s=KK.load();const r=KK.agentTask(s,k,text);KK.save(s);chats[k]=chats[k]||[];chats[k].push({r:'user',t:text},{r:'agent',t:r.reply});render();const c=document.getElementById('chat-'+k);c.scrollTop=c.scrollHeight;}
+function smartTask(){const text=document.getElementById('smart').value.trim();if(!text)return;s=KK.load();const routed=KK.routeTask(s,text);KK.save(s);document.getElementById('smartOut').textContent="→ "+routed.agent.toUpperCase()+" AGENT: "+routed.result.reply;render();}
+render();
+</script></body></html>
