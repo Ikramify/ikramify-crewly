@@ -4,7 +4,7 @@
 
 Crewly is your AI employee team for Pakistani small businesses. Five specialized agents work together on one shared business data layer, in English, Roman Urdu and Urdu — by voice or typing. Talk in any language, Crewly understands.
 
-**Live App:** https://ikramify.github.io/ikramify-crewly/
+**Live App:** https://crewly.ikramify.store/
 
 ## The Problem
 
