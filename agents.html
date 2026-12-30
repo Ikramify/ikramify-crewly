@@ -1,21 +1,23 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Agents — Crewly by IkramiFy</title><meta name="description" content="Crewly by IkramiFy — Your AI team at work. 5 AI agents for Pakistani small businesses. Sales, ledger, marketing, support and reports in English, Roman Urdu and Urdu.">
 <link rel="icon" type="image/svg+xml" href="logo.svg"><link rel="icon" type="image/png" href="logo.png"><link rel="apple-touch-icon" href="logo.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css?v=4"></head><body>
+<link rel="stylesheet" href="assets/styles.css?v=6"></head><body><a class="skip-link" href="#main">Skip to content</a>
 <header><div class="nav"><a class="brand" href="index.html"><img src="logo.svg" alt="Crewly logo"><span>Crewly<small>by IkramiFy</small></span></a>
-<button class="burger" onclick="document.querySelector('nav.links').classList.toggle('open')" aria-label="Menu">☰</button>
+<button class="burger" onclick="document.querySelector('nav.links').classList.toggle('open')" aria-label="Menu" aria-expanded="false">☰</button>
 <nav class="links"><a href="index.html" class="">Home</a><a href="dashboard.html" class="">Dashboard</a><a href="agents.html" class="active">Agents</a><a href="workflows.html" class="">Workflows</a><a href="customers.html" class="">Customers</a><a href="marketing.html" class="">Marketing</a><a href="reports.html" class="">Reports</a><a href="pricing.html" class="">Pricing</a><a href="about.html" class="">About</a><a href="contact.html" class="">Contact</a><a href="developers.html" class="">Developers</a></nav></div></header>
+<main id="main">
 <section><div class="wrap"><div class="sec-head"><p class="eyebrow">AI Team</p><h2>Your 5 agents</h2><p>Agent ko task dein English, Roman Urdu ya Urdu mein — voice se ya typing se. Har agent real action leta hai aur data save karta hai.</p></div>
 <div class="card" style="margin-bottom:22px;background:var(--navy);color:#fff"><h3>⚡ Smart task — sahi agent khud select hoga</h3>
 <div class="row" style="margin-top:14px"><input id="smart" placeholder="e.g. Ahmed ka 500 udhaar likho / biryani post banao / report do"><button class="btn" onclick="smartTask()">Run Task</button></div>
 <p class="lang-tagline light">Talk in any language — Crewly understands English, Roman Urdu and Urdu, by voice or typing.</p><div id="smartOut" style="margin-top:12px;white-space:pre-wrap;color:#F5C65C"></div></div>
 <div class="grid g2" id="agentGrid"></div></div></section>
+</main>
 <footer><div class="wrap"><div class="row"><div><b style="color:#fff">Crewly by IkramiFy</b><br>Your AI team at work.</div>
-<div>Built by <b style="color:#fff">Ikramullah Soomro</b><br><a href="https://github.com/Ikramify">GitHub</a> · <a href="https://www.linkedin.com/in/ikram-somro-830501390">LinkedIn</a> · <a href="https://linktr.ee/ikramportfolio">Portfolio</a></div></div>
+<div>Built by <b style="color:#fff">Ikramullah Soomro</b><br><a href="https://github.com/Ikramify">GitHub</a> · <a href="https://www.linkedin.com/in/ikramullah-soomro/">LinkedIn</a> · <a href="https://linktr.ee/ikramportfolio">Portfolio</a></div></div>
 <nav class="footer-links" aria-label="Footer"><a href="pricing.html">Pricing</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="developers.html">Developers</a></nav>
 <p style="margin-top:18px;font-size:.88rem">© 2026 IkramiFy. Your business data stays in your browser.</p></div></footer>
 <nav class="bottomnav"><a href="index.html" class=""><span>🏠</span>Home</a><a href="dashboard.html" class=""><span>📊</span>Dashboard</a><a href="agents.html" class="active"><span>🤖</span>Agents</a><a href="workflows.html" class=""><span>⚙️</span>Workflows</a><a href="customers.html" class=""><span>👥</span>Customers</a></nav><div class="toast" id="toast"></div>
-<script src="assets/app.js?v=4"></script><script>
+<script src="assets/app.js?v=6"></script><script>
 function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 
