@@ -429,3 +429,20 @@ img{max-width:100%;height:auto}
 @media(max-width:480px){.wrap{padding:0 16px}.stats-row{gap:18px}.stats-row>div{flex:1 1 42%}.dash-kpis{grid-template-columns:1fr}.agent-tab{flex:1 1 100%}.scope-table{min-width:760px}}
 @media(min-width:1440px){.wrap,.nav{max-width:1240px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.skip-link{transition:none}}
+
+/* Human-made premium SaaS v10 — flat solid editorial */
+:root{--forest:#123D2B;--emerald:#237A50;--mint:#E8F2E6;--cream:#F7F3EB;--gold:#D9A043;--ink:#182820}
+body{background:#F7F3EB;color:#182820}
+header{background:#FFFDF8;border-bottom:1px solid #E3DDCF;box-shadow:none}
+.hero,.saas-hero{background:#F7F3EB!important}
+.hero-canvas{display:none!important}
+h1,h2{letter-spacing:-.035em}
+.card,.panel,.plan{background:#FFFDF8;border:1px solid #E3DDCF;box-shadow:0 2px 10px rgba(18,61,43,.06);border-radius:16px}
+.btn{border-radius:10px;box-shadow:none}
+.btn:hover{transform:none}
+.dash-3d{transform:none!important;box-shadow:0 18px 40px rgba(18,61,43,.14);border:1px solid #D8D2C2;border-radius:16px;background:#fff}
+.sticker,.badge{box-shadow:none}
+footer{background:#123D2B}
+input,textarea,select{border-radius:10px;background:#fff}
+table{border-collapse:collapse}th{background:#E8F2E6}
+@media(max-width:760px){.hero,.saas-hero{padding:36px 0}}

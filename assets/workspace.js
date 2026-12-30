@@ -4,7 +4,7 @@
   if(!root||typeof KK==="undefined")return;
   const words={
     agents:["Agent workspace","Agent workspace","ایجنٹ ورک اسپیس"],
-    agentTitle:["Your five business agents","Aap ke paanch business agents","آپ کے پانچ کاروباری ایجنٹس"],
+    agentTitle:["Your AI team","Aap ki AI team","آپ کی AI ٹیم"],
     agentIntro:["Choose a specialist, give it a task and review the result in your browser workspace.","Agent chunein, task dein aur nateeja apne browser mein dekhein.","ایجنٹ منتخب کریں، کام دیں اور نتیجہ اپنے براؤزر میں دیکھیں۔"],
     flowTitle:["Workflow control center","Workflow control center","ورک فلو کنٹرول سینٹر"],
     flowIntro:["Manage workflow settings and run a preview of each step using your local workspace data.","Workflow ki settings badlein aur apne local data se har step ka preview chalayein.","ورک فلو کی ترتیبات بدلیں اور مقامی ڈیٹا سے ہر مرحلے کا پیش نظارہ چلائیں۔"],
@@ -46,7 +46,7 @@
     balances:["Pending balances","Pending balances","بقایا رقم"], reminders:["Reminder drafts","Reminder drafts","یاد دہانی کے مسودے"],
     activity:["Local activity","Local activity","مقامی سرگرمی"], summary:["Daily summary","Daily summary","روزانہ خلاصہ"],
     stock:["Top item","Top item","نمایاں شے"], review:["Manual review","Khud review karein","دستی جائزہ"],
-    customer:["Latest customer","Aakhri customer","تازہ کسٹمر"], welcomeDraft:["Welcome draft","Welcome draft","استقبالیہ مسودہ"]
+    customer:["Latest customer","Aakhri customer","تازہ کسٹمر"], responsibilities:["Responsibilities","Zimmedariyan","ذمہ داریاں"],supported:["Supported actions","Supported actions","معاون کام"],tryExample:["Try an example","Misal try karein","مثال آزمائیں"],emptyTask:["Please enter a task first.","Pehle task likhein.","پہلے کام لکھیں۔"],localPreview:["Local preview only — no external message is sent.","Sirf local preview — bahar message nahi bheja jata.","صرف مقامی پیش نظارہ — بیرونی پیغام نہیں بھیجا جاتا۔"],welcomeDraft:["Welcome draft","Welcome draft","استقبالیہ مسودہ"]
   };
   const idx=()=>({en:0,roman:1,urdu:2}[KK.getLang?KK.getLang():"en"]||0);
   const tr=k=>(words[k]||[k])[idx()]||k;
@@ -125,7 +125,7 @@
     buttons.append(run,button(tr("example"),"btn ghost",()=>{input.value=examples[selected][idx()];drafts[selected]=input.value;input.focus();}));
     form.append(label,input,buttons);form.addEventListener("submit",e=>{e.preventDefault();if(on)execute(selected,input.value,false);});
     if(!on)form.append(el("p","cw-note",tr("runningOff")));
-    consolePanel.append(form,el("p","cw-note",tr("writeNote")));
+    consolePanel.append(el("h3","",tr("responsibilities")),el("p","cw-sub",tr(selected+"Desc")),el("p","cw-note",tr("supported")+": "+examples[selected][idx()]));consolePanel.append(form,el("p","cw-note",tr("writeNote")));
     const result=el("div","cw-result");result.tabIndex=-1;result.setAttribute("aria-live","polite");
     if(!history[selected]||!history[selected].length)result.textContent=tr("empty");
     else history[selected].forEach(entry=>{
@@ -139,7 +139,9 @@
     const sf=el("form","cw-form"), sl=el("label","",tr("smartLabel")), si=el("input");si.id="cw-smart";sl.htmlFor=si.id;si.required=true;si.value=smartDraft;
     si.addEventListener("input",()=>smartDraft=si.value);
     const sb=el("button","btn",tr("smartRun"));sb.type="submit";sf.append(sl,si,sb);
-    sf.addEventListener("submit",e=>{e.preventDefault();execute(null,si.value,true);});
+    const chips=el("div","cw-chips");[["Record an order","Order likho","آرڈر درج کرو"],["Check a customer balance","Customer balance check karo","کسٹمر بقایا دیکھو"],["Draft a promotional post","Promotional post banao","تشہیری پوسٹ بناؤ"],["Answer a delivery question","Delivery sawal ka jawab do","ڈیلیوری سوال کا جواب دو"],["Generate a daily report","Daily report banao","روزانہ رپورٹ بناؤ"]].forEach(a=>chips.append(button(a[idx()],"cw-chip",()=>{si.value=a[idx()];smartDraft=si.value;si.focus();})));
+    sf.append(el("p","cw-note",tr("tryExample")),chips);
+    sf.addEventListener("submit",e=>{e.preventDefault();if(!si.value.trim()){si.setCustomValidity(tr("emptyTask"));si.reportValidity();return;}execute(null,si.value,true);});
     smartPanel.append(sf);layout.append(list,consolePanel);content.append(smartPanel,layout);
   }
   function runFlow(k){
@@ -149,12 +151,12 @@
     if(k==="dailyReport")steps=KK.reportText(s,"Daily").split("\n").filter(Boolean);
     if(k==="lowStock"){const p=KK.topProduct(s);steps=p?[p.item+" · "+p.qty+" sold","Review stock manually. Inventory levels are not tracked here."]:["No sales data yet."];}
     if(k==="welcome"){const c=s.customers[s.customers.length-1];steps=c?["Welcome draft: "+c.name,"Welcome to "+s.business+"!"]:["No customers yet."];}
-    KK.log(s,"Workflow",k+" executed");KK.save(s);flowHistory.unshift({key:k,steps});flowHistory=flowHistory.slice(0,10);writeKey(FKEY,flowHistory);renderFlows();
+    KK.log(s,"Workflow",k+" executed");KK.save(s);flowHistory.unshift({key:k,steps,time:new Date().toLocaleTimeString()});flowHistory=flowHistory.slice(0,10);writeKey(FKEY,flowHistory);renderFlows();
     content.querySelector(".cw-log").focus();
   }
   function renderFlows(){
     const s=KK.load();content.replaceChildren();
-    content.append(el("p","cw-note",tr("flowNote")));
+    content.append(el("p","cw-note",tr("flowNote")+" "+tr("localPreview")));
     const grid=el("div","cw-wf-grid");
     flowKeys.forEach(k=>{
       const on=!!s.workflows[k], card=el("article","cw-panel"), head=el("div","cw-wf-head"), name=el("div");
@@ -168,7 +170,7 @@
       card.append(head,line,run);grid.append(card);
     });
     const log=el("section","cw-panel cw-log");log.tabIndex=-1;log.setAttribute("aria-live","polite");log.append(el("h2","",tr("log")));
-    if(flowHistory.length){flowHistory.forEach(entry=>{const group=el("div","cw-log-entry");group.append(el("span","cw-tag",tr(entry.key)));const ol=el("ol");entry.steps.forEach(t=>ol.append(el("li","",taskReply(t))));group.append(ol);log.append(group);});}
+    if(flowHistory.length){flowHistory.forEach(entry=>{const group=el("div","cw-log-entry");group.append(el("span","cw-tag",tr(entry.key)+(entry.time?" · "+entry.time:"")));const ol=el("ol");entry.steps.forEach(t=>ol.append(el("li","",taskReply(t))));group.append(ol);log.append(group);});}
     else log.append(el("p","cw-empty",tr("logEmpty")));
     content.append(grid,log);
   }
