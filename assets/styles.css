@@ -412,3 +412,20 @@ footer a:hover{opacity:.8;text-decoration:underline;text-underline-offset:3px}
 .pricing-grid{align-items:stretch}.plan{display:flex;flex-direction:column}.plan-kicker{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--amber-d);margin-bottom:6px}.price-note{font-weight:700;color:var(--muted);margin-top:2px}.plan-scope{color:var(--muted);font-size:.92rem;margin:auto 0 18px}.plan-cta{align-self:flex-start}.setup-tag{display:inline-block;background:#FFF3D6;color:#7A5200;border:1px solid #E9C766;border-radius:999px;padding:1px 8px;font-size:.72rem;font-weight:700;vertical-align:middle}.pricing-disclosure{background:#FFFDF7;border:1px solid var(--line-2);border-radius:14px;padding:16px 18px;color:var(--muted);margin-top:20px}.table-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:16px}.compare-table{min-width:680px}.compare-table th,.compare-table td{text-align:center}.compare-table th:first-child,.compare-table td:first-child{text-align:left;font-weight:600}.compare-table thead th{background:var(--forest);color:#FFF7E8}
 [dir="rtl"] .compare-table th,[dir="rtl"] .compare-table td{text-align:center}[dir="rtl"] .compare-table th:first-child,[dir="rtl"] .compare-table td:first-child{text-align:right}
 @media(max-width:760px){.plan-cta{width:100%;text-align:center}.compare-table{min-width:620px}}
+
+/* ===== v6 premium polish / accessibility ===== */
+:root{--focus:#8A5A00;--radius-lg:20px}
+html,body{overflow-x:hidden}
+.skip-link{position:absolute;left:16px;top:-60px;z-index:100;background:var(--forest);color:#FFF7E8;padding:12px 18px;border-radius:10px;font-weight:700;transition:top .2s var(--ease)}
+.skip-link:focus{top:12px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.page-title{font-size:clamp(2rem,4vw,3rem)}
+.scope-table{min-width:820px}.scope-table td{vertical-align:top;line-height:1.55}
+.agent-panel .badge{white-space:normal;text-align:left;line-height:1.5}
+details summary{min-height:44px;align-items:center}
+.btn,.agent-tab,nav.links a,.bottomnav a{touch-action:manipulation}
+.card,.agent-panel,.dash-3d{min-width:0}
+img{max-width:100%;height:auto}
+@media(max-width:480px){.wrap{padding:0 16px}.stats-row{gap:18px}.stats-row>div{flex:1 1 42%}.dash-kpis{grid-template-columns:1fr}.agent-tab{flex:1 1 100%}.scope-table{min-width:760px}}
+@media(min-width:1440px){.wrap,.nav{max-width:1240px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.skip-link{transition:none}}
