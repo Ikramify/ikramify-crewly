@@ -31,7 +31,7 @@ A smart task router sends any task to the right agent automatically.
 - **Customers** — CRM with balances, order counts, WhatsApp message copy
 - **Marketing** — content generator (tone + language), saved posts
 - **Reports** — daily/weekly reports, best customer, top product, pending recovery
-- **Pricing** — Free / Pro / Business plans, payment methods and billing FAQ
+- **Pricing** — Starter $49 / Pro $149 / Business $249 one-time plans, payment wording and billing FAQ
 - **About** — mission, story, founder Ikramullah Soomro, values and journey
 - **Contact** — Contact with IkramiFy Team: Developers (highlighted), Marketing Specialists and General, plus email/WhatsApp/GitHub/LinkedIn
 - **Developers** — developer preview, integration steps, agent skill format, task example and roadmap

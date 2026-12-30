@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Home — Crewly by IkramiFy</title><meta name="description" content="Crewly by IkramiFy — Your AI team at work. Five specialized AI agents for sales, bookkeeping, marketing, support and business management — in English, Roman Urdu and Urdu.">
 <link rel="icon" type="image/svg+xml" href="logo.svg"><link rel="icon" type="image/png" href="logo.png"><link rel="apple-touch-icon" href="logo.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css?v=3"></head><body>
+<link rel="stylesheet" href="assets/styles.css?v=4"></head><body>
 <header><div class="nav"><a class="brand" href="index.html"><img src="logo.svg" alt="Crewly logo"><span>Crewly<small>by IkramiFy</small></span></a>
 <button class="burger" onclick="document.querySelector('nav.links').classList.toggle('open')" aria-label="Menu">☰</button>
 <nav class="links"><a href="index.html" class="active">Home</a><a href="dashboard.html" class="">Dashboard</a><a href="agents.html" class="">Agents</a><a href="workflows.html" class="">Workflows</a><a href="customers.html" class="">Customers</a><a href="marketing.html" class="">Marketing</a><a href="reports.html" class="">Reports</a><a href="pricing.html" class="">Pricing</a><a href="about.html" class="">About</a><a href="contact.html" class="">Contact</a><a href="developers.html" class="">Developers</a></nav></div></header>
@@ -87,17 +87,22 @@
 <div class="card"><h3>2. The right agent acts</h3><p class="muted">Sales, Ledger, Marketing, Support or Manager picks it up and saves real data.</p></div>
 <div class="card"><h3>3. Your business stays updated</h3><p class="muted">Dashboard shows sales, pending credit and agent activity at a glance.</p></div></div></div></section>
 
-<section><div class="wrap"><div class="sec-head"><p class="eyebrow"><span class="sec-num">05</span> Plans</p><h2>Simple pricing</h2><p>Start free. Upgrade as your business grows.</p></div>
-<div class="grid g3">
-<div class="card plan"><h3>Free</h3><div class="price">Rs. 0</div><ul class="tick"><li>5 AI agents</li><li>Khata + orders</li><li>Marketing posts</li><li>Daily report</li></ul><a class="btn dark" href="dashboard.html">Start Free</a></div>
-<div class="card plan pop"><span class="badge amber">Most Popular</span><h3 style="margin-top:8px">Pro</h3><div class="price">Rs. 999<span style="font-size:1rem;color:var(--muted)">/month</span></div><ul class="tick"><li>Everything in Free</li><li>WhatsApp automation</li><li>Udhaar reminders</li><li>Weekly insights</li></ul><a class="btn" href="pricing.html">Choose Pro</a></div>
-<div class="card plan"><h3>Business</h3><div class="price">Rs. 2,999<span style="font-size:1rem;color:var(--muted)">/month</span></div><ul class="tick"><li>Everything in Pro</li><li>Multi-shop dashboard</li><li>Team access</li><li>Priority support</li></ul><a class="btn dark" href="pricing.html">Choose Business</a></div>
-</div></div></section>
+<section><div class="wrap"><div class="sec-head"><p class="eyebrow"><span class="sec-num">05</span> Plans</p><h2>Simple one-time pricing</h2><p>Choose Starter, Pro or Business as a one-time package with clear setup scope and support limits.</p></div>
+<div class="grid g3 pricing-grid">
+<div class="card plan"><p class="plan-kicker">For getting started</p><h3>Starter</h3><div class="price" data-no-i18n>$49</div><p class="price-note">One-time payment</p><ul class="tick"><li>Five AI agents</li><li>Orders and ledger</li><li>Marketing drafts</li><li>Daily reports</li><li>English, Roman Urdu and Urdu</li></ul><p class="plan-scope">Includes the agreed Starter setup for the current browser workspace. Your data stays in your browser.</p><a class="btn dark plan-cta" href="contact.html?team=general&amp;plan=starter">Contact for Starter</a></div>
+<div class="card plan pop"><span class="badge amber">Recommended</span><p class="plan-kicker" style="margin-top:10px">For growing businesses</p><h3>Pro</h3><div class="price" data-no-i18n>$149</div><p class="price-note">One-time payment</p><ul class="tick"><li>Everything in Starter</li><li>Credit reminders</li><li>WhatsApp automation <span class="setup-tag">Setup / integration required</span></li><li>Weekly insights</li><li>Priority email support</li></ul><p class="plan-scope">Includes the agreed Pro setup and configuration. Support covers setup and purchased features; it is not unlimited ongoing service.</p><a class="btn plan-cta" href="contact.html?team=general&amp;plan=pro">Contact for Pro</a></div>
+<div class="card plan"><p class="plan-kicker">For teams and multiple shops</p><h3>Business</h3><div class="price" data-no-i18n>$249</div><p class="price-note">One-time payment</p><ul class="tick"><li>Everything in Pro</li><li>Multi-shop dashboard <span class="setup-tag">Setup / integration required</span></li><li>Team access <span class="setup-tag">Setup / integration required</span></li><li>Custom agent setup <span class="setup-tag">Setup / integration required</span></li><li>Priority support</li></ul><p class="plan-scope">Includes the agreed Business setup and configuration. Support covers setup and purchased features; it is not unlimited ongoing service.</p><a class="btn dark plan-cta" href="contact.html?team=general&amp;plan=business">Contact for Business</a></div>
+</div>
+<p class="pricing-disclosure">Payment methods are confirmed in writing before purchase. Hosting, AI API usage and WhatsApp integration or messaging costs, where applicable, are billed separately by the relevant providers. Minor fixes to the purchased setup are included; major new features, additional integrations and ongoing managed services are quoted separately.</p>
+<p style="margin-top:18px"><a class="btn ghost" href="pricing.html">Compare all features</a></p>
+</div></section>
 
 <section class="alt" style="padding-top:56px"><div class="wrap"><div class="sec-head"><p class="eyebrow"><span class="sec-num">06</span> FAQ</p><h2>Questions &amp; answers</h2></div>
 <details><summary>Do I need to know English?</summary><p>No. Crewly works in English, Roman Urdu and Urdu.</p></details>
 <details><summary>Where does my data stay?</summary><p>In your browser. No account needed, and your data does not leave your device.</p></details>
 <details><summary>How do I start?</summary><p>Open the dashboard, add your first customer or order, then give your agents a task.</p></details>
+<details><summary>Are all plans one-time payments?</summary><p>Yes. Starter is $49 one-time, Pro is $149 one-time and Business is $249 one-time for the agreed package scope. Payment methods are confirmed in writing before purchase.</p></details>
+<details><summary>Are third-party costs included?</summary><p>No. Hosting, AI API usage and WhatsApp integration or messaging costs, where applicable, are billed separately by the relevant providers.</p></details>
 </div></section>
 <script>
 document.querySelectorAll('.agent-tab').forEach(function(t){t.addEventListener('click',function(){
@@ -111,7 +116,7 @@ document.querySelector('[data-panel="'+t.dataset.agent+'"]').classList.add('acti
 <nav class="footer-links" aria-label="Footer"><a href="pricing.html">Pricing</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="developers.html">Developers</a></nav>
 <p style="margin-top:18px;font-size:.88rem">© 2026 IkramiFy. Your business data stays in your browser.</p></div></footer>
 <nav class="bottomnav"><a href="index.html" class="active"><span>🏠</span>Home</a><a href="dashboard.html" class=""><span>📊</span>Dashboard</a><a href="agents.html" class=""><span>🤖</span>Agents</a><a href="workflows.html" class=""><span>⚙️</span>Workflows</a><a href="customers.html" class=""><span>👥</span>Customers</a></nav><div class="toast" id="toast"></div>
-<script src="assets/app.js?v=3"></script><script>
+<script src="assets/app.js?v=4"></script><script>
 function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 </script></body></html>
