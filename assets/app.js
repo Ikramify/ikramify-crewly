@@ -577,3 +577,67 @@ if(typeof document!=="undefined"){if(document.readyState==="loading")document.ad
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);
   else init();
 })();
+
+/* v3 SaaS strings — parity en/roman/urdu */
+(function(){var KK=(typeof window!=="undefined"?window:globalThis).KK;if(!KK||!KK.I18N)return;
+var NEW={
+"Crewly by IkramiFy":["Crewly by IkramiFy","Crewly by IkramiFy"],
+"Your AI team for everyday business.":["Har roz ke business ke liye aap ki AI team.","روزمرہ کاروبار کے لیے آپ کی AI ٹیم۔"],
+"Meet five specialized AI agents for sales, bookkeeping, marketing, support and business management. Work in English, Roman Urdu or Urdu.":["Sales, khata, marketing, support aur business management ke liye paanch khaas AI agents se milein. English, Roman Urdu ya Urdu mein kaam karein.","فروخت، کھاتہ، مارکیٹنگ، سپورٹ اور کاروباری انتظام کے لیے پانچ خصوصی AI ایجنٹس سے ملیں۔ انگریزی، رومن اردو یا اردو میں کام کریں۔"],
+"Meet Your AI Team":["Apni AI Team se Milein","اپنی AI ٹیم سے ملیں"],
+"Sample workspace":["Namuna workspace","نمونہ ورک اسپیس"],
+"Ledger updates":["Khata updates","کھاتہ اپ ڈیٹس"],
+"Customer support":["Customer support","کسٹمر سپورٹ"],
+"Business reports":["Business reports","کاروباری رپورٹس"],
+"Ledger Agent":["Khata Agent","کھاتہ ایجنٹ"],
+"Meet your five AI agents":["Apne paanch AI agents se milein","اپنے پانچ AI ایجنٹس سے ملیں"],
+"Select an agent to see what it does, a representative task and where to open its workspace.":["Agent chunein aur dekhein woh kya karta hai, us ka namuna task aur workspace kahan khule ga.","ایجنٹ منتخب کریں اور دیکھیں وہ کیا کرتا ہے، اس کا نمونہ کام اور ورک اسپیس کہاں کھلے گا۔"],
+"Responsibilities":["Zimmedariyan","ذمہ داریاں"],
+"Representative task":["Namuna task","نمونہ کام"],
+"Sample preview":["Namuna preview","نمونہ پیش نظارہ"],
+"Sample data":["Namuna data","نمونہ ڈیٹا"],
+"Records orders, tracks daily sales and confirms every order with the customer.":["Orders likhta hai, rozana sales track karta hai aur har order customer ko confirm karta hai.","آرڈرز لکھتا ہے، روزانہ فروخت کا حساب رکھتا ہے اور ہر آرڈر کسٹمر کو تصدیق کرتا ہے۔"],
+"Order saved · Sales updated":["Order save ho gaya · Sales update ho gayi","آرڈر محفوظ ہو گیا · فروخت اپ ڈیٹ ہو گئی"],
+"Open Sales workspace":["Sales workspace kholein","سیلز ورک اسپیس کھولیں"],
+"Tracks customer credit, payments and balances — your full ledger, always up to date.":["Customer udhaar, payments aur balances ka hisaab rakhta hai — poora khata, hamesha updated.","کسٹمر ادھار، ادائیگیوں اور بقایا جات کا حساب رکھتا ہے — پورا کھاتہ، ہمیشہ اپ ڈیٹ۔"],
+"Balance updated · Reminder ready":["Balance update ho gaya · Reminder tayyar hai","بقایا اپ ڈیٹ ہو گیا · یاد دہانی تیار ہے"],
+"Open Ledger workspace":["Khata workspace kholein","کھاتہ ورک اسپیس کھولیں"],
+"Creates WhatsApp and social posts, offers and hashtags for your products.":["Aap ki products ke liye WhatsApp aur social posts, offers aur hashtags banata hai.","آپ کی مصنوعات کے لیے واٹس ایپ اور سوشل پوسٹس، آفرز اور ہیش ٹیگز بناتا ہے۔"],
+"Post draft ready to copy":["Post draft copy karne ke liye tayyar hai","پوسٹ کا مسودہ کاپی کرنے کے لیے تیار ہے"],
+"Open Marketing workspace":["Marketing workspace kholein","مارکیٹنگ ورک اسپیس کھولیں"],
+"Answers customer questions about price, delivery, timing and location.":["Price, delivery, timing aur location par customer sawalon ke jawab deta hai.","قیمت، ڈیلیوری، اوقات اور مقام پر کسٹمر سوالات کے جواب دیتا ہے۔"],
+"Polite reply drafted":["Shayista jawab tayyar hai","شائستہ جواب تیار ہے"],
+"Open Support workspace":["Support workspace kholein","سپورٹ ورک اسپیس کھولیں"],
+"Daily reports, insights and a recovery action plan for pending credit.":["Rozana reports, insights aur baaki udhaar wasooli ka action plan deta hai.","روزانہ رپورٹس، بصیرت اور بقایا ادھار وصولی کا عملی منصوبہ دیتا ہے۔"],
+"Report ready · Insights added":["Report tayyar hai · Insights shamil hain","رپورٹ تیار ہے · بصیرت شامل ہے"],
+"Open Reports workspace":["Reports workspace kholein","رپورٹس ورک اسپیس کھولیں"],
+"See Crewly in action":["Crewly ko kaam karte dekhein","Crewly کو کام کرتے دیکھیں"],
+"Example tasks":["Namuna tasks","نمونہ کام"],
+"Sample data — try them live in your workspace.":["Namuna data — apne workspace mein live aazmayein.","نمونہ ڈیٹا — اپنے ورک اسپیس میں براہ راست آزمائیں۔"],
+"Record an order":["Order likhein","آرڈر لکھیں"],
+"Update customer credit":["Customer udhaar update karein","کسٹمر ادھار اپ ڈیٹ کریں"],
+"Draft a promotional message":["Promotional message banayein","تشہیری پیغام بنائیں"],
+"Review a daily report":["Rozana report dekhein","روزانہ رپورٹ دیکھیں"],
+"Try it live":["Live aazmayein","براہ راست آزمائیں"],
+"How Crewly works":["Crewly kaise kaam karta hai","Crewly کیسے کام کرتا ہے"],
+"Give a task. Crewly handles it.":["Task dein. Crewly sambhal lega.","کام دیں۔ Crewly سنبھال لے گا۔"],
+"1. Give a task":["1. Task dein","1. کام دیں"],
+"Tell Crewly in English, Roman Urdu or Urdu — by voice or typing.":["Crewly ko English, Roman Urdu ya Urdu mein batayein — awaaz se ya likh kar.","Crewly کو انگریزی، رومن اردو یا اردو میں بتائیں — آواز سے یا لکھ کر۔"],
+"2. The right agent acts":["2. Sahi agent kaam karta hai","2. درست ایجنٹ کام کرتا ہے"],
+"Sales, Ledger, Marketing, Support or Manager picks it up and saves real data.":["Sales, Khata, Marketing, Support ya Manager task leta hai aur asal data save karta hai.","سیلز، کھاتہ، مارکیٹنگ، سپورٹ یا مینیجر کام لیتا ہے اور اصل ڈیٹا محفوظ کرتا ہے۔"],
+"3. Your business stays updated":["3. Business updated rehta hai","3. کاروبار اپ ڈیٹ رہتا ہے"],
+"Dashboard shows sales, pending credit and agent activity at a glance.":["Dashboard par sales, baaki udhaar aur agent activity ek nazar mein dikhti hai.","ڈیش بورڈ پر فروخت، بقایا ادھار اور ایجنٹ سرگرمی ایک نظر میں دکھتی ہے۔"],
+"Start free. Upgrade as your business grows.":["Muft shuru karein. Business barhe to upgrade karein.","مفت شروع کریں۔ کاروبار بڑھے تو اپ گریڈ کریں۔"],
+"Do I need to know English?":["Kya mujhe English aani chahiye?","کیا مجھے انگریزی آنی چاہیے؟"],
+"No. Crewly works in English, Roman Urdu and Urdu.":["Nahi. Crewly English, Roman Urdu aur Urdu mein kaam karta hai.","نہیں۔ Crewly انگریزی، رومن اردو اور اردو میں کام کرتا ہے۔"],
+"Where does my data stay?":["Mera data kahan rehta hai?","میرا ڈیٹا کہاں رہتا ہے؟"],
+"In your browser. No account needed, and your data does not leave your device.":["Aap ke browser mein. Account ki zaroorat nahi, aur data aap ke device se bahar nahi jata.","آپ کے براؤزر میں۔ اکاؤنٹ کی ضرورت نہیں، اور ڈیٹا آپ کے آلے سے باہر نہیں جاتا۔"],
+"How do I start?":["Shuruaat kaise karun?","شروعات کیسے کروں؟"],
+"Open the dashboard, add your first customer or order, then give your agents a task.":["Dashboard kholein, pehla customer ya order add karein, phir agents ko task dein.","ڈیش بورڈ کھولیں، پہلا کسٹمر یا آرڈر شامل کریں، پھر ایجنٹس کو کام دیں۔"]
+};
+Object.keys(NEW).forEach(function(k){
+ if(!(k in KK.I18N.en))KK.I18N.en[k]=k;
+ if(!(k in KK.I18N.roman))KK.I18N.roman[k]=NEW[k][0];
+ if(!(k in KK.I18N.urdu))KK.I18N.urdu[k]=NEW[k][1];
+});
+})();
