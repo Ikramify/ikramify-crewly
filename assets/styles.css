@@ -407,3 +407,8 @@ footer a:hover{opacity:.8;text-decoration:underline;text-underline-offset:3px}
  .dash-3d,.agent-tab,.float-card{transition:none;transform:none}
  .agent-panel.active{animation:none}
 }
+
+/* One-time pricing */
+.pricing-grid{align-items:stretch}.plan{display:flex;flex-direction:column}.plan-kicker{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--amber-d);margin-bottom:6px}.price-note{font-weight:700;color:var(--muted);margin-top:2px}.plan-scope{color:var(--muted);font-size:.92rem;margin:auto 0 18px}.plan-cta{align-self:flex-start}.setup-tag{display:inline-block;background:#FFF3D6;color:#7A5200;border:1px solid #E9C766;border-radius:999px;padding:1px 8px;font-size:.72rem;font-weight:700;vertical-align:middle}.pricing-disclosure{background:#FFFDF7;border:1px solid var(--line-2);border-radius:14px;padding:16px 18px;color:var(--muted);margin-top:20px}.table-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:16px}.compare-table{min-width:680px}.compare-table th,.compare-table td{text-align:center}.compare-table th:first-child,.compare-table td:first-child{text-align:left;font-weight:600}.compare-table thead th{background:var(--forest);color:#FFF7E8}
+[dir="rtl"] .compare-table th,[dir="rtl"] .compare-table td{text-align:center}[dir="rtl"] .compare-table th:first-child,[dir="rtl"] .compare-table td:first-child{text-align:right}
+@media(max-width:760px){.plan-cta{width:100%;text-align:center}.compare-table{min-width:620px}}
