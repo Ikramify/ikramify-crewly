@@ -1,61 +1,117 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Home — Crewly by IkramiFy</title><meta name="description" content="Crewly by IkramiFy — Your AI team at work. 5 AI agents for Pakistani small businesses. Sales, ledger, marketing, support and reports in English, Roman Urdu and Urdu.">
+<title>Home — Crewly by IkramiFy</title><meta name="description" content="Crewly by IkramiFy — Your AI team at work. Five specialized AI agents for sales, bookkeeping, marketing, support and business management — in English, Roman Urdu and Urdu.">
 <link rel="icon" type="image/svg+xml" href="logo.svg"><link rel="icon" type="image/png" href="logo.png"><link rel="apple-touch-icon" href="logo.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css?v=2"></head><body>
+<link rel="stylesheet" href="assets/styles.css?v=3"></head><body>
 <header><div class="nav"><a class="brand" href="index.html"><img src="logo.svg" alt="Crewly logo"><span>Crewly<small>by IkramiFy</small></span></a>
 <button class="burger" onclick="document.querySelector('nav.links').classList.toggle('open')" aria-label="Menu">☰</button>
 <nav class="links"><a href="index.html" class="active">Home</a><a href="dashboard.html" class="">Dashboard</a><a href="agents.html" class="">Agents</a><a href="workflows.html" class="">Workflows</a><a href="customers.html" class="">Customers</a><a href="marketing.html" class="">Marketing</a><a href="reports.html" class="">Reports</a><a href="pricing.html" class="">Pricing</a><a href="about.html" class="">About</a><a href="contact.html" class="">Contact</a><a href="developers.html" class="">Developers</a></nav></div></header>
-<div class="hero"><canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas><div class="wrap hero-wrap"><div class="hero-grid">
-<div class="reveal"><span class="sticker">Your AI team at work</span>
-<h1>Ek dukaan. <em><span class="squiggle">Paanch AI agents.</span></em> Kaam khud hota rahe.</h1>
-<p class="lede">Crewly gives your shop a full AI team — Sales, Ledger, Marketing, Support and Manager agents working together in English, Roman Urdu and Urdu. Just give the task, by voice or typing.</p>
-<div class="row"><a class="btn amber" href="agents.html">Meet Your Agents →</a><a class="btn ghost" href="dashboard.html">Open Dashboard</a></div>
+<div class="hero saas-hero"><canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas><div class="wrap hero-wrap"><div class="hero-grid">
+<div class="reveal"><span class="sticker">Crewly by IkramiFy</span>
+<h1>Your AI team for everyday business.</h1>
+<p class="lede">Meet five specialized AI agents for sales, bookkeeping, marketing, support and business management. Work in English, Roman Urdu or Urdu.</p>
+<div class="row"><a class="btn amber" href="dashboard.html">Open Dashboard</a><a class="btn ghost" href="#team">Meet Your AI Team</a></div>
 <div class="stats-row">
 <div><div class="kpi">5</div><div class="kpi-label">AI agents</div></div>
 <div><div class="kpi">24/7</div><div class="kpi-label">Kaam ready</div></div>
 <div><div class="kpi">3</div><div class="kpi-label">Languages: English, Roman Urdu + Urdu</div></div>
 <div><div class="kpi">0</div><div class="kpi-label">Staff salary</div></div></div></div>
-<div class="panel reveal" aria-label="Agent activity">
-<div class="panel-head"><span class="panel-brand"><img src="logo.svg" alt="Crewly logo"><b>Agent activity</b></span><span class="badge">24/7</span></div>
-<div class="feed-item"><span class="agent-dot"></span><div><b>Sales Agent</b><br><span style="color:var(--muted)">Orders aur sales</span></div></div>
-<div class="feed-item"><span class="agent-dot"></span><div><b>Khata Agent</b><br><span style="color:var(--muted)">Udhaar, payment, balance</span></div></div>
-<div class="feed-item"><span class="agent-dot"></span><div><b>Marketing Agent</b><br><span style="color:var(--muted)">Posts aur offers</span></div></div>
-<div class="feed-item"><span class="agent-dot"></span><div><b>Support Agent</b><br><span style="color:var(--muted)">Customer sawalon ke jawab</span></div></div>
-<div class="feed-item"><span class="agent-dot"></span><div><b>Manager Agent</b><br><span style="color:var(--muted)">Report aur insights</span></div></div>
-<div class="panel-foot"><span class="chip">Sales Agent</span><span class="chip">Khata Agent</span><span class="chip">Marketing Agent</span><span class="chip">Support Agent</span><span class="chip">Manager Agent</span></div>
+<div class="saas-stage reveal" aria-label="Sample workspace">
+<div class="dash-3d">
+<div class="panel-head"><span class="panel-brand"><img src="logo.svg" alt="Crewly logo"><b>Agent activity</b></span><span class="badge amber">Sample workspace</span></div>
+<div class="dash-kpis">
+<div><b>Sales today</b><span>Orders and sales</span></div>
+<div><b>Ledger updates</b><span>Credit, payments, balance</span></div>
+<div><b>Customer support</b><span>Answers to customer questions</span></div>
+<div><b>Business reports</b><span>Reports and insights</span></div></div>
+<div class="mini-bars big" aria-hidden="true"><i style="height:34%"></i><i style="height:58%"></i><i style="height:44%"></i><i style="height:78%"></i><i style="height:64%"></i><i style="height:92%"></i><i style="height:72%"></i></div>
+<div class="feed-item"><span class="agent-dot"></span><div><b>Sales Agent</b><br><span class="muted">Order saved · Sales updated</span></div></div>
+<div class="feed-item"><span class="agent-dot"></span><div><b>Manager Agent</b><br><span class="muted">Report ready · Insights added</span></div></div>
+</div>
+<div class="float-card fc-ledger"><b>Ledger Agent</b><span>Balance updated · Reminder ready</span></div>
+<div class="float-card fc-support"><b>Support Agent</b><span>Polite reply drafted</span></div>
 </div></div></div></div>
-<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Sales Agent</span><span>Khata Agent</span><span>Marketing Agent</span><span>Support Agent</span><span>Manager Agent</span><span>Sales Agent</span><span>Khata Agent</span><span>Marketing Agent</span><span>Support Agent</span><span>Manager Agent</span></div></div>
-<section class="examples-sec"><div class="wrap"><div class="sec-head"><p class="eyebrow"><span class="sec-num">01</span> Voice &amp; Language</p><h2>Talk to Crewly, your way</h2><p class="lang-tagline">Talk in any language — Crewly understands English, Roman Urdu and Urdu, by voice or typing.</p></div>
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Sales Agent</span><span>Ledger Agent</span><span>Marketing Agent</span><span>Support Agent</span><span>Manager Agent</span><span>Sales Agent</span><span>Ledger Agent</span><span>Marketing Agent</span><span>Support Agent</span><span>Manager Agent</span></div></div>
+
+<section id="team"><div class="wrap"><div class="sec-head"><p class="eyebrow"><span class="sec-num">01</span> The Team</p><h2>Meet your five AI agents</h2><p>Select an agent to see what it does, a representative task and where to open its workspace.</p></div>
+<div class="agent-tabs" role="tablist"><button class="agent-tab active" role="tab" aria-selected="true" data-agent="sales"><span aria-hidden="true">🛒</span> Sales Agent</button><button class="agent-tab" role="tab" aria-selected="false" data-agent="ledger"><span aria-hidden="true">📒</span> Ledger Agent</button><button class="agent-tab" role="tab" aria-selected="false" data-agent="marketing"><span aria-hidden="true">📣</span> Marketing Agent</button><button class="agent-tab" role="tab" aria-selected="false" data-agent="support"><span aria-hidden="true">💬</span> Support Agent</button><button class="agent-tab" role="tab" aria-selected="false" data-agent="manager"><span aria-hidden="true">🧭</span> Manager Agent</button></div><div class="agent-panel active" role="tabpanel" data-panel="sales">
+<div><p class="panel-label">Responsibilities</p><h3>Sales Agent</h3><p class="muted">Records orders, tracks daily sales and confirms every order with the customer.</p>
+<p class="panel-label" style="margin-top:18px">Representative task</p><p><span class="badge" data-no-i18n>“Record 2 chicken biryani for Ahmed, Rs. 700”</span></p>
+<p style="margin-top:18px"><a class="btn" href="agents.html">Open Sales workspace →</a></p></div>
+<div class="mini-preview" aria-label="Sample preview"><div class="mini-head"><span class="agent-dot"></span><b>Sales Agent</b><span class="badge amber">Sample preview</span></div>
+<div class="feed-item"><span class="agent-dot"></span><div><b>Order saved · Sales updated</b><br><span class="muted">Sample data</span></div></div>
+<div class="mini-bars" aria-hidden="true"><i style="height:38%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:84%"></i><i style="height:70%"></i></div></div></div><div class="agent-panel" role="tabpanel" data-panel="ledger">
+<div><p class="panel-label">Responsibilities</p><h3>Ledger Agent</h3><p class="muted">Tracks customer credit, payments and balances — your full ledger, always up to date.</p>
+<p class="panel-label" style="margin-top:18px">Representative task</p><p><span class="badge" data-no-i18n>“Record Ahmed's credit of Rs. 5,000”</span></p>
+<p style="margin-top:18px"><a class="btn" href="customers.html">Open Ledger workspace →</a></p></div>
+<div class="mini-preview" aria-label="Sample preview"><div class="mini-head"><span class="agent-dot"></span><b>Ledger Agent</b><span class="badge amber">Sample preview</span></div>
+<div class="feed-item"><span class="agent-dot"></span><div><b>Balance updated · Reminder ready</b><br><span class="muted">Sample data</span></div></div>
+<div class="mini-bars" aria-hidden="true"><i style="height:38%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:84%"></i><i style="height:70%"></i></div></div></div><div class="agent-panel" role="tabpanel" data-panel="marketing">
+<div><p class="panel-label">Responsibilities</p><h3>Marketing Agent</h3><p class="muted">Creates WhatsApp and social posts, offers and hashtags for your products.</p>
+<p class="panel-label" style="margin-top:18px">Representative task</p><p><span class="badge" data-no-i18n>“Create a post for chicken biryani”</span></p>
+<p style="margin-top:18px"><a class="btn" href="marketing.html">Open Marketing workspace →</a></p></div>
+<div class="mini-preview" aria-label="Sample preview"><div class="mini-head"><span class="agent-dot"></span><b>Marketing Agent</b><span class="badge amber">Sample preview</span></div>
+<div class="feed-item"><span class="agent-dot"></span><div><b>Post draft ready to copy</b><br><span class="muted">Sample data</span></div></div>
+<div class="mini-bars" aria-hidden="true"><i style="height:38%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:84%"></i><i style="height:70%"></i></div></div></div><div class="agent-panel" role="tabpanel" data-panel="support">
+<div><p class="panel-label">Responsibilities</p><h3>Support Agent</h3><p class="muted">Answers customer questions about price, delivery, timing and location.</p>
+<p class="panel-label" style="margin-top:18px">Representative task</p><p><span class="badge" data-no-i18n>“Is delivery available today?”</span></p>
+<p style="margin-top:18px"><a class="btn" href="agents.html">Open Support workspace →</a></p></div>
+<div class="mini-preview" aria-label="Sample preview"><div class="mini-head"><span class="agent-dot"></span><b>Support Agent</b><span class="badge amber">Sample preview</span></div>
+<div class="feed-item"><span class="agent-dot"></span><div><b>Polite reply drafted</b><br><span class="muted">Sample data</span></div></div>
+<div class="mini-bars" aria-hidden="true"><i style="height:38%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:84%"></i><i style="height:70%"></i></div></div></div><div class="agent-panel" role="tabpanel" data-panel="manager">
+<div><p class="panel-label">Responsibilities</p><h3>Manager Agent</h3><p class="muted">Daily reports, insights and a recovery action plan for pending credit.</p>
+<p class="panel-label" style="margin-top:18px">Representative task</p><p><span class="badge" data-no-i18n>“Give me today's report”</span></p>
+<p style="margin-top:18px"><a class="btn" href="reports.html">Open Reports workspace →</a></p></div>
+<div class="mini-preview" aria-label="Sample preview"><div class="mini-head"><span class="agent-dot"></span><b>Manager Agent</b><span class="badge amber">Sample preview</span></div>
+<div class="feed-item"><span class="agent-dot"></span><div><b>Report ready · Insights added</b><br><span class="muted">Sample data</span></div></div>
+<div class="mini-bars" aria-hidden="true"><i style="height:38%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:84%"></i><i style="height:70%"></i></div></div></div></div></section>
+
+<section class="alt"><div class="wrap"><div class="sec-head"><p class="eyebrow"><span class="sec-num">02</span> See Crewly in action</p><h2>Example tasks</h2><p>Sample data — try them live in your workspace.</p></div>
+<div class="grid g4">
+<div class="card reveal"><div class="agent-ico">🛒</div><h3>Record an order</h3><p class="muted" data-no-i18n>“Record 2 chicken biryani for Ahmed, Rs. 700”</p><p style="margin-top:12px"><a class="btn small" href="agents.html">Try it live</a></p></div>
+<div class="card reveal"><div class="agent-ico">📒</div><h3>Update customer credit</h3><p class="muted" data-no-i18n>“Record Ahmed's credit of Rs. 5,000”</p><p style="margin-top:12px"><a class="btn small" href="customers.html">Try it live</a></p></div>
+<div class="card reveal"><div class="agent-ico">📣</div><h3>Draft a promotional message</h3><p class="muted" data-no-i18n>“Create a post for chicken biryani”</p><p style="margin-top:12px"><a class="btn small" href="marketing.html">Try it live</a></p></div>
+<div class="card reveal"><div class="agent-ico">🧭</div><h3>Review a daily report</h3><p class="muted" data-no-i18n>“Give me today's report”</p><p style="margin-top:12px"><a class="btn small" href="reports.html">Try it live</a></p></div>
+</div></div></section>
+
+<section class="examples-sec"><div class="wrap"><div class="sec-head"><p class="eyebrow"><span class="sec-num">03</span> Voice &amp; Language</p><h2>Talk to Crewly, your way</h2><p class="lang-tagline">Talk in any language — Crewly understands English, Roman Urdu and Urdu, by voice or typing.</p></div>
 <div class="grid g2">
 <div class="card example-card reveal"><p class="example-label">Say it in English</p><p class="example-en" data-no-i18n>“Record Ahmed's credit of Rs. 5,000”</p><p class="example-ur" data-no-i18n dir="rtl" lang="ur">”احمد کا پانچ ہزار ادھار لکھو“</p></div>
 <div class="card example-card reveal"><p class="example-label">Say it in English</p><p class="example-en" data-no-i18n>“Give me today's report”</p><p class="example-ur" data-no-i18n dir="rtl" lang="ur">”آج کی رپورٹ دو“</p></div>
 <div class="card example-card reveal"><p class="example-label">Say it in English</p><p class="example-en" data-no-i18n>“Create a post for chicken biryani”</p><p class="example-ur" data-no-i18n dir="rtl" lang="ur">”چکن بریانی کی پوسٹ بناؤ“</p></div>
 <div class="card example-card reveal"><p class="example-label">Say it in English</p><p class="example-en" data-no-i18n>“How much is Ahmed's balance?”</p><p class="example-ur" data-no-i18n dir="rtl" lang="ur">”احمد کا بقایا کتنا ہے؟“</p></div>
 </div></div></section>
-<section><div class="wrap"><div class="sec-head"><p class="eyebrow"><span class="sec-num">02</span> The Team</p><h2>Your 5 AI employees</h2><p>Har agent ka apna kaam, lekin sab ek hi business data par kaam karte hain — order Sales likhe, Khata update ho, Manager report de.</p></div>
-<div class="grid g3"><div class="card reveal"><div class="agent-ico">🛒</div><h3>Sales Agent</h3><p style="color:var(--muted)">Orders likhta hai, sale track karta hai, customer ko confirmation bhejta hai.</p><p style="margin-top:10px"><span class="badge">“2 biryani order Ahmed 700”</span></p></div><div class="card reveal"><div class="agent-ico">📒</div><h3>Khata Agent</h3><p style="color:var(--muted)">Udhaar, payment aur balance — poora khata Roman Urdu mein.</p><p style="margin-top:10px"><span class="badge">“Ahmed ka 500 udhaar likho”</span></p></div><div class="card reveal"><div class="agent-ico">📣</div><h3>Marketing Agent</h3><p style="color:var(--muted)">WhatsApp aur Facebook posts, offers aur hashtags ready karta hai.</p><p style="margin-top:10px"><span class="badge">“Biryani post banao”</span></p></div><div class="card reveal"><div class="agent-ico">💬</div><h3>Support Agent</h3><p style="color:var(--muted)">Customer ke sawalon ka jawab: price, delivery, timing, location.</p><p style="margin-top:10px"><span class="badge">“Delivery available hai?”</span></p></div><div class="card reveal"><div class="agent-ico">🧭</div><h3>Manager Agent</h3><p style="color:var(--muted)">Daily report, insights aur recovery action plan deta hai.</p><p style="margin-top:10px"><span class="badge">“Aaj ki report do”</span></p></div><div class="card dark-card reveal"><div class="agent-ico">⚡</div><h3>Agents collaborate</h3><p>Ek task do, sahi agent khud select hota hai. Workflows se order confirmation, udhaar reminder aur daily report automatic.</p><p style="margin-top:14px"><a class="btn small" href="workflows.html">See Workflows</a></p></div></div></div></section>
-<section class="alt"><div class="wrap"><div class="sec-head"><p class="eyebrow"><span class="sec-num">03</span> Problem</p><h2>Chhoti dukaan, bare kaam</h2><p>Khata notebook mein, orders WhatsApp par bikhray, marketing ke liye time nahi, aur din ke end par hisaab alag tension. Crewly ye sab ek jagah, aap ki zubaan mein karta hai.</p></div>
+
+<section class="alt"><div class="wrap"><div class="sec-head"><p class="eyebrow"><span class="sec-num">04</span> How Crewly works</p><h2>Give a task. Crewly handles it.</h2></div>
 <div class="grid g3">
-<div class="card"><h3>1. Task do</h3><p style="color:var(--muted)">Roman Urdu ya English mein likho: “Ahmed ka 500 udhaar likho”.</p></div>
-<div class="card"><h3>2. Agent kaam kare</h3><p style="color:var(--muted)">Sahi agent action leta hai — khata, order, post ya report real data mein save.</p></div>
-<div class="card"><h3>3. Business chale</h3><p style="color:var(--muted)">Dashboard par sale, pending udhaar aur agent activity live dikhti hai.</p></div></div></div></section>
-<section><div class="wrap"><div class="sec-head"><p class="eyebrow"><span class="sec-num">04</span> Plans</p><h2>Simple pricing</h2><p>Start free. Jab business barhe, upgrade karo.</p></div>
+<div class="card"><h3>1. Give a task</h3><p class="muted">Tell Crewly in English, Roman Urdu or Urdu — by voice or typing.</p></div>
+<div class="card"><h3>2. The right agent acts</h3><p class="muted">Sales, Ledger, Marketing, Support or Manager picks it up and saves real data.</p></div>
+<div class="card"><h3>3. Your business stays updated</h3><p class="muted">Dashboard shows sales, pending credit and agent activity at a glance.</p></div></div></div></section>
+
+<section><div class="wrap"><div class="sec-head"><p class="eyebrow"><span class="sec-num">05</span> Plans</p><h2>Simple pricing</h2><p>Start free. Upgrade as your business grows.</p></div>
 <div class="grid g3">
 <div class="card plan"><h3>Free</h3><div class="price">Rs. 0</div><ul class="tick"><li>5 AI agents</li><li>Khata + orders</li><li>Marketing posts</li><li>Daily report</li></ul><a class="btn dark" href="dashboard.html">Start Free</a></div>
 <div class="card plan pop"><span class="badge amber">Most Popular</span><h3 style="margin-top:8px">Pro</h3><div class="price">Rs. 999<span style="font-size:1rem;color:var(--muted)">/month</span></div><ul class="tick"><li>Everything in Free</li><li>WhatsApp automation</li><li>Udhaar reminders</li><li>Weekly insights</li></ul><a class="btn" href="pricing.html">Choose Pro</a></div>
 <div class="card plan"><h3>Business</h3><div class="price">Rs. 2,999<span style="font-size:1rem;color:var(--muted)">/month</span></div><ul class="tick"><li>Everything in Pro</li><li>Multi-shop dashboard</li><li>Team access</li><li>Priority support</li></ul><a class="btn dark" href="pricing.html">Choose Business</a></div>
 </div></div></section>
-<section class="alt" style="padding-top:56px"><div class="wrap"><div class="sec-head"><p class="eyebrow"><span class="sec-num">05</span> FAQ</p><h2>Sawal jawab</h2></div>
-<details><summary>Kya mujhe English aani chahiye?</summary><p>Nahi. Agents Roman Urdu aur English dono samajhte hain.</p></details>
-<details><summary>Mera data kahan rehta hai?</summary><p>Aap ke browser mein. Koi account nahi, data bahar nahi jata.</p></details>
-<details><summary>Shuruaat kaise karun?</summary><p>Dashboard kholo, pehla customer ya order add karo, phir agents ko task do.</p></details>
+
+<section class="alt" style="padding-top:56px"><div class="wrap"><div class="sec-head"><p class="eyebrow"><span class="sec-num">06</span> FAQ</p><h2>Questions &amp; answers</h2></div>
+<details><summary>Do I need to know English?</summary><p>No. Crewly works in English, Roman Urdu and Urdu.</p></details>
+<details><summary>Where does my data stay?</summary><p>In your browser. No account needed, and your data does not leave your device.</p></details>
+<details><summary>How do I start?</summary><p>Open the dashboard, add your first customer or order, then give your agents a task.</p></details>
 </div></section>
+<script>
+document.querySelectorAll('.agent-tab').forEach(function(t){t.addEventListener('click',function(){
+document.querySelectorAll('.agent-tab').forEach(function(x){x.classList.remove('active');x.setAttribute('aria-selected','false');});
+document.querySelectorAll('.agent-panel').forEach(function(x){x.classList.remove('active');});
+t.classList.add('active');t.setAttribute('aria-selected','true');
+document.querySelector('[data-panel="'+t.dataset.agent+'"]').classList.add('active');});});
+</script>
 <footer><div class="wrap"><div class="row"><div><b style="color:#fff">Crewly by IkramiFy</b><br>Your AI team at work.</div>
-<div>Built by <b style="color:#fff">Ikramullah Soomro</b><br><a href="https://github.com/Ikramify">GitHub</a> · <a href="https://www.linkedin.com/in/ikram-somro-830501390">LinkedIn</a> · <a href="https://linktr.ee/ikramportfolio">Portfolio</a></div></div>
+<div>Built by <b style="color:#fff">Ikramullah Soomro</b><br><a href="https://github.com/Ikramify">GitHub</a> · <a href="https://www.linkedin.com/in/ikramullah-soomro/">LinkedIn</a> · <a href="https://linktr.ee/ikramportfolio">Portfolio</a></div></div>
 <nav class="footer-links" aria-label="Footer"><a href="pricing.html">Pricing</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="developers.html">Developers</a></nav>
 <p style="margin-top:18px;font-size:.88rem">© 2026 IkramiFy. Your business data stays in your browser.</p></div></footer>
 <nav class="bottomnav"><a href="index.html" class="active"><span>🏠</span>Home</a><a href="dashboard.html" class=""><span>📊</span>Dashboard</a><a href="agents.html" class=""><span>🤖</span>Agents</a><a href="workflows.html" class=""><span>⚙️</span>Workflows</a><a href="customers.html" class=""><span>👥</span>Customers</a></nav><div class="toast" id="toast"></div>
-<script src="assets/app.js?v=2"></script><script>
+<script src="assets/app.js?v=3"></script><script>
 function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 </script></body></html>
